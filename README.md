@@ -10,6 +10,10 @@ Jenis tiap lampiran bisa dipilih: Daftar bernombor, Susunan Personel
 (No/Hari-Tanggal/Jam/Kegiatan/Tempat), Rincian Anggaran
 (No/Uraian/Volume/Harga Satuan/Jumlah), dan Ketikan Bebas paragraf.
 Kolom tabel diketik per baris dipisah tanda `|`.
+Penanda tangan otomatis sama di surat dan semua halaman lampiran:
+ubah jabatan/nama/pangkat sekali, semua blok tanda tangan ikut berubah,
+termasuk lampiran baru. Ada pilihan cepat Dikson Trisedyo a.n. Karo
+Infohan, dan ketik manual tetap bisa.
 
 ## Simpan Draft ke Google Spreadsheet
 

@@ -77,7 +77,7 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 <label>Tempat acara</label><textarea id="tempat"></textarea>
 <label>Pakaian</label><input id="pakaian">
 <label>Penutup (butir 3)</label><input id="penutup">
-<label>Jabatan penanda tangan (satu baris per baris)</label><textarea id="jabatan"></textarea>
+<label>Penanda tangan (otomatis sama di surat & semua lampiran)</label><select id="penandaCepat"><option value="dikson">Dikson Trisedyo — a.n. Karo Infohan</option><option value="manual">Ketik manual…</option></select><label>Jabatan penanda tangan (satu baris per baris)</label><textarea id="jabatan"></textarea>
 <div class="row"><div><label>Nama penanda tangan</label><input id="nama"></div><div><label>Pangkat/NRP</label><input id="pangkat"></div></div>
 <label>Tembusan (satu per baris, BP otomatis paling akhir)</label><textarea id="tembusan"></textarea>
 <div id="daftarWrap"><label>Isian lampiran (tiap lampiran halaman baru)</label><div id="lampiranEditor"></div>
@@ -105,6 +105,9 @@ var TEMPAT="Pusat Misi Pemeliharaan Perdamaian TNI (PMPP TNI)\nJl. Garuda No. 2 
 var DAFTAR=["Komandan PMPP TNI","Wakil Komandan PMPP TNI","Inspektur PMPP TNI","Direktur Pembinaan Perencanaan PMPP TNI","Direktur Pembinaan Operasi PMPP TNI","Direktur Pembinaan Logistik PMPP TNI","Direktur Kerja Sama Internasional PMPP TNI","Direktur Pembinaan Latihan","Direktur Pembinaan Personel","Komandan Satuan Latihan","Komandan Detasemen Markas","Komandan Pusat Simulasi Operasi Pemeliharaan Perdamaian"].join("\n");
 function base(){return{jenis:"nota",nomor:"B/ND/    /XII/2026/ROINFOHAN",tanggal:"Desember 2026",klasifikasi:"Biasa",lampiran:"-",lampiranPilihan:"-",lampiranManual:"",tampilLampiran:true,hal:"Undangan Pembukaan Kegiatan Pembekalan Awak Media.",kepada:"Para Kabag Biro Infohan Setjen Kemhan",kota:"Bogor",dari:"Karo Infohan Setjen Kemhan",dasar:DASAR,pembuka:"Sehubungan dasar tersebut di atas, bersama ini disampaikan kepada Para Kabag Biro Infohan untuk menghadiri acara Pembukaan Pembekalan Kepada Awak Media tentang Prosedur Kedaruratan di Daerah Rawan TA. 2026, yang akan dilaksanakan pada:",hari:"Sabtu, 12 Desember 2026",pukul:"13.00 WIB s.d. selesai",tempat:TEMPAT,pakaian:"PDL Prima TNI, Topi Pet",penutup:"Demikian mohon menjadikan periksa.",jabatan:"a.n. Kepala Biro Informasi Pertahanan,\nKepala Bagian Pemberitaan\nSelaku\nKomandan Latihan,",nama:"Dikson Trisedyo, S.H., M.M.",pangkat:"Kolonel Inf NRP. 11980040690974",tembusan:"Karo Infohan Setjen Kemhan.",daftar:"",lampiranItems:[],paraf:false}}
 var F=["jenis","nomor","tanggal","klasifikasi","lampiranPilihan","lampiranManual","hal","kepada","kota","dari","dasar","pembuka","hari","pukul","tempat","pakaian","penutup","jabatan","nama","pangkat","tembusan"];
+var PENANDA_CEPAT={dikson:{jabatan:"a.n. Kepala Biro Informasi Pertahanan,\nKepala Bagian Pemberitaan\nSelaku\nKomandan Latihan,",nama:"Dikson Trisedyo, S.H., M.M.",pangkat:"Kolonel Inf NRP. 11980040690974"}};
+function cocokPenandaCepat(){var p=PENANDA_CEPAT.dikson;return val("jabatan")===p.jabatan&&val("nama")===p.nama&&val("pangkat")===p.pangkat?"dikson":"manual"}
+function sinkronPenandaCepat(){document.getElementById("penandaCepat").value=cocokPenandaCepat()}
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function br(s){return esc(s).replace(/\n/g,"<br>")}
 function val(id){return document.getElementById(id).value}
@@ -181,15 +184,16 @@ function render(){
    "<h3>"+esc((it.judul||"").toUpperCase())+"</h3>"+isiHtml+ttd(o,false)+(o.paraf?parafHtml():"")+"</div>";
   });
  }
- document.getElementById("paper").innerHTML=h;document.getElementById("lampiranManualWrap").style.display=o.lampiranPilihan==="manual"?"block":"none";document.getElementById("daftarWrap").style.display=adaLampiran(o)?"block":"none";
+ sinkronPenandaCepat();document.getElementById("paper").innerHTML=h;document.getElementById("lampiranManualWrap").style.display=o.lampiranPilihan==="manual"?"block":"none";document.getElementById("daftarWrap").style.display=adaLampiran(o)?"block":"none";
  try{localStorage.setItem("siphan-buat-surat-v3",JSON.stringify(o))}catch(e){}jadwalAutosave()
 }
 F.concat(["paraf","tampilLampiran"]).forEach(function(k){document.getElementById(k).addEventListener("input",render);document.getElementById(k).addEventListener("change",render)});
+document.getElementById("penandaCepat").addEventListener("change",function(){var p=PENANDA_CEPAT[this.value];if(p){document.getElementById("jabatan").value=p.jabatan;document.getElementById("nama").value=p.nama;document.getElementById("pangkat").value=p.pangkat}render()});
 document.getElementById("jenis").addEventListener("change",function(){if(this.value==="nota"&&val("nomor").indexOf("HMS")>-1)document.getElementById("nomor").value="B/ND/    /XII/2026/ROINFOHAN";if(this.value==="dinas"&&val("nomor").indexOf("B/ND")===0)document.getElementById("nomor").value="B/    /HMS.05.03.02/ROINFOHAN";render()});
 document.getElementById("lampiranPilihan").addEventListener("change",function(){samakanJumlahLampiran(pilihanKeJumlah(this.value));render()});
 document.getElementById("tambahLampiran").onclick=function(){lampiranItems.push(buatItemLampiran());var p=jumlahKePilihan(lampiranItems.length);document.getElementById("lampiranPilihan").value=p;if(p==="manual")document.getElementById("lampiranManual").value=lampiranItems.length+" lembar";renderEditorLampiran();render()};
 document.getElementById("kosong").onclick=function(){try{localStorage.removeItem("siphan-buat-surat-v3")}catch(e){}draftId="";setStatusDraft("Belum tersimpan ke Google Spreadsheet.");setIsi(base())};
-document.getElementById("unduh").onclick=function(){var o=isi();var t=(o.jenis==="nota"?"NOTA DINAS\nNOMOR : ":"Nomor : ")+o.nomor+(adaLampiran(o)?"\nLampiran : "+o.lampiran:"")+"\nHal : "+o.hal+"\nKepada Yth. "+o.kepada+"\n\n1. Dasar:\n"+o.dasar+"\n\n2. "+o.pembuka+"\nhari/tanggal : "+o.hari+"\npukul : "+o.pukul+"\ntempat : "+o.tempat+"\npakaian : "+o.pakaian+"\n\n3. "+o.penutup+"\n\n"+o.jabatan+"\n\n\n"+o.nama+"\n"+o.pangkat+"\n\nTembusan:\n"+daftarTembusan(o).map(function(x,i,a){return (i+1)+". "+x+(i===a.length-1&&!/\.$/.test(x)?".":"")}).join("\n")+(adaLampiran(o)&&o.tampilLampiran?lampiranItems.map(function(it,i){return "\n\n"+judulLampiran(i,lampiranItems.length).toUpperCase()+"\n"+(it.judul||"")+"\n"+it.isi}).join(""):"");
+document.getElementById("unduh").onclick=function(){var o=isi();var t=(o.jenis==="nota"?"NOTA DINAS\nNOMOR : ":"Nomor : ")+o.nomor+(adaLampiran(o)?"\nLampiran : "+o.lampiran:"")+"\nHal : "+o.hal+"\nKepada Yth. "+o.kepada+"\n\n1. Dasar:\n"+o.dasar+"\n\n2. "+o.pembuka+"\nhari/tanggal : "+o.hari+"\npukul : "+o.pukul+"\ntempat : "+o.tempat+"\npakaian : "+o.pakaian+"\n\n3. "+o.penutup+"\n\n"+o.jabatan+"\n\n\n"+o.nama+"\n"+o.pangkat+"\n\nTembusan:\n"+daftarTembusan(o).map(function(x,i,a){return (i+1)+". "+x+(i===a.length-1&&!/\.$/.test(x)?".":"")}).join("\n")+(adaLampiran(o)&&o.tampilLampiran?lampiranItems.map(function(it,i){return "\n\n"+judulLampiran(i,lampiranItems.length).toUpperCase()+"\n"+(it.judul||"")+"\n"+it.isi+"\n\n"+o.jabatan+"\n\n\n"+o.nama+"\n"+o.pangkat}).join(""):"");
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="surat-sip-han.txt";a.click()};
 
 /* ===== Simpan Draft ke Google Spreadsheet =====
