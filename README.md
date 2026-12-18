@@ -1,7 +1,12 @@
 # SIP-HAN — Sistem Informasi Persuratan Pertahanan
 
 Menu: SIAP-GAS-HAN dan **Buat Surat** (Nota Dinas / Surat, pratinjau A4,
-cetak/simpan PDF). Lampiran bisa dipilih; tiap lampiran halaman baru,
+cetak/simpan PDF). Ada tab **Edit Surat** dan **Edit Lampiran** terpisah:
+pratinjau surat hanya surat, pratinjau lampiran hanya lampiran; saat
+cetak/simpan PDF surat dan semua lampiran tergabung berurutan.
+Kop surat dan kop Nota Dinas (dua baris) bisa diedit di panel maupun
+klik langsung di pratinjau, ikut tersimpan di Simpan Draft.
+Lampiran bisa dipilih; tiap lampiran halaman baru,
 satu lampiran berjudul "Lampiran", banyak lampiran "Lampiran I, II, III, IV"
 dan seterusnya, tiap lampiran judul + isi sendiri, bisa tambah/hapus.
 Jenis tiap lampiran bisa dipilih: Daftar bernombor, Susunan Personel

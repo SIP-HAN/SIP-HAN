@@ -24,7 +24,7 @@ var HEADERS = ['id', 'pemilik_hash', 'judul', 'jenis',
 var MAX_DRAFTS_PER_DEVICE = 100;
 var MAX_JSON = 240000;
 
-var FIELDS = ['jenis', 'nomor', 'tanggal', 'klasifikasi', 'lampiran',
+var FIELDS = ['jenis', 'kopSurat1', 'kopSurat2', 'kopNota1', 'kopNota2', 'nomor', 'tanggal', 'klasifikasi', 'lampiran',
   'lampiranPilihan', 'lampiranManual', 'hal', 'kepada', 'kota', 'dari',
   'dasar', 'pembuka', 'hari', 'pukul', 'tempat', 'pakaian', 'penutup',
   'jabatan', 'nama', 'pangkat', 'tembusan', 'daftar', 'daftarParaf'];
