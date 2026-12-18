@@ -18,14 +18,14 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 .btn.gold{background:linear-gradient(90deg,#d9a441,#f3d27a);color:#4a0d16}
 .btn.ghost{background:#fff;color:#7a1626;border:2px solid #d9b8a6;min-height:48px;font-size:15px}
 .chk{display:flex;gap:10px;align-items:center;font-size:14px}.chk input{width:auto}
-.paper{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.45;padding:18mm 15mm 15mm 20mm;min-height:297mm;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.paper{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.45;padding:22mm 20mm 20mm 25mm;min-height:297mm;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .kop{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;margin-bottom:26px}
 .kop img{width:72px;height:72px;object-fit:contain;image-rendering:auto}
 .kop .t{font-weight:bold;font-size:12pt;line-height:1.35}
 .kop.nota{justify-content:center;text-align:center}.kop.nota .t{text-align:center}
 .judulnota{text-align:center;margin:6px 0 22px;line-height:1.5}
-.meta{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr);gap:18px;align-items:start}.nomorval,.tgljakarta{white-space:nowrap}
-.kv{display:grid;grid-template-columns:84px 10px minmax(0,1fr);row-gap:2px}
+.meta{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:14px;align-items:start}.nomorval,.tgljakarta{white-space:nowrap}
+.kv{display:grid;grid-template-columns:78px 10px minmax(0,1fr);row-gap:2px}
 .kvnota{margin-left:70px;display:grid;grid-template-columns:82px 12px 1fr;row-gap:14px;margin-bottom:22px}
 .tujuan{line-height:1.5}.tujuan .di{margin:14px 0}
 .isi{margin-top:26px;text-align:justify}
@@ -34,17 +34,19 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 .acara{margin:8px 0 14px 34px;display:grid;grid-template-columns:118px 12px 1fr;row-gap:2px}
 .ttd{margin-left:auto;width:46%;text-align:center;margin-top:10px;line-height:1.45}
 .ttd .ruang{height:78px}
-.tembusan{margin-top:-46px;line-height:1.5}
-.tembusan u{text-underline-offset:3px}
+.tembusan{margin-top:-46px;line-height:1.5;text-align:left}
+.tembusan table{border-collapse:collapse;border-bottom:1px solid #000;width:fit-content;max-width:340px}
+.tembusan td{padding:0;vertical-align:top;text-align:left}
+.tembusan td.no{padding-right:18px}
 .kaki{text-align:center;margin-top:44px;font-size:11pt}
 .paraf{font-size:10pt;line-height:1.5;margin-top:18px}
 .lampiran{page-break-before:always}
 .lampiran .kepala{margin-left:auto;width:52%;line-height:1.45}
 .lampiran h3{text-align:center;margin:34px 0 22px;font-size:12pt}
 .lampiran ol{margin-left:22px}.lampiran li{margin-bottom:16px;padding-left:10px}
-@media(max-width:640px){.paper{padding:12mm 6mm;font-size:11pt}.meta{grid-template-columns:1fr}.kv{grid-template-columns:70px 8px minmax(0,1fr)}.ttd{width:70%}.tembusan{margin-top:18px}.kvnota{margin-left:0}}
-@page{size:A4;margin:0}
-@media print{body{background:#fff;padding:0}.noprint{display:none!important}.grid{display:block}.paper{box-shadow:none;min-height:auto}}
+@media(max-width:640px){.paper{padding:16mm 10mm 16mm 12mm;font-size:11pt}.meta{grid-template-columns:1fr}.kv{grid-template-columns:70px 8px minmax(0,1fr)}.ttd{width:70%}.tembusan{margin-top:18px}.kvnota{margin-left:0}}
+@page{size:A4;margin:22mm 20mm 20mm 25mm}
+@media print{body{background:#fff;padding:0}.noprint{display:none!important}.grid{display:block}.paper{box-shadow:none;min-height:auto;padding:0;font-size:12pt}}
 </style></head><body><div class="wrap">
 <div class="noprint"><a class="kembali" href="index.html">← SIP-HAN</a><a class="kembali" href="https://jaket-berita.github.io/JAKET-BERITA/portal.html">← Kembali ke Portal</a>
 <h1>✉️ Buat <span style="color:#f3d27a">Surat</span></h1>
@@ -66,7 +68,7 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 <label>Penutup (butir 3)</label><input id="penutup">
 <label>Jabatan penanda tangan (satu baris per baris)</label><textarea id="jabatan"></textarea>
 <div class="row"><div><label>Nama penanda tangan</label><input id="nama"></div><div><label>Pangkat/NRP</label><input id="pangkat"></div></div>
-<label>Tembusan (satu per baris)</label><textarea id="tembusan"></textarea>
+<label>Tembusan (satu per baris, BP otomatis paling akhir)</label><textarea id="tembusan"></textarea>
 <div id="daftarWrap"><label>Daftar lampiran pejabat (isi bila ada lampiran)</label><textarea id="daftar" style="min-height:130px"></textarea>
 <label class="chk"><input type="checkbox" id="tampilLampiran" checked> Tampilkan halaman lampiran</label></div>
 <label class="chk"><input type="checkbox" id="paraf"> Tampilkan blok paraf</label>
@@ -99,7 +101,7 @@ function badan(o){
  '<p>2.&nbsp;&nbsp;&nbsp;'+esc(o.pembuka)+'</p>'+
  '<div class="acara"><span>hari/tanggal</span><span>:</span><span>'+esc(o.hari)+'</span><span>pukul</span><span>:</span><span>'+esc(o.pukul)+'</span><span>tempat</span><span>:</span><span>'+br(o.tempat)+'</span><span>pakaian</span><span>:</span><span>'+esc(o.pakaian)+'</span></div>'+
  '<p>3.&nbsp;&nbsp;&nbsp;'+esc(o.penutup)+'</p></div>'}
-function tembusan(o){var t=o.tembusan.split("\n").filter(Boolean);if(!t.length)return"";return '<div class="tembusan">Tembusan:<br>'+t.map(function(x){return "-&nbsp;&nbsp;&nbsp;<u>"+esc(x)+"</u>"}).join("<br>")+"</div>"}
+function daftarTembusan(o){var t=o.tembusan.split("\n").map(function(x){return x.trim().replace(/^[-\u2013]\s*/,"").replace(/^\d+[.)]\s*/,"")}).filter(Boolean);function bp(x){var n=x.toUpperCase().replace(/\.$/,"").trim();return n==="BP"||/^BP[\s.]/.test(n)||/\(BP\)$/.test(n)}return t.filter(function(x){return !bp(x)}).concat(t.filter(bp))}function tembusan(o){var t=daftarTembusan(o);if(!t.length)return"";return '<div class="tembusan">Tembusan:<div style="height:14px"></div><table>'+t.map(function(x,i){return "<tr><td class=\"no\">"+(i+1)+".</td><td>"+esc(x)+(i===t.length-1&&!/\.$/.test(x)?".":"")+"</td></tr>"}).join("")+"</table></div>"}
 function render(){
  var o=isi(),h="";
  if(o.jenis==="nota"){
@@ -125,7 +127,7 @@ function render(){
 F.concat(["paraf","tampilLampiran"]).forEach(function(k){document.getElementById(k).addEventListener("input",render);document.getElementById(k).addEventListener("change",render)});
 document.getElementById("jenis").addEventListener("change",function(){if(this.value==="nota"&&val("nomor").indexOf("HMS")>-1)document.getElementById("nomor").value="B/ND/    /XII/2026/ROINFOHAN";if(this.value==="dinas"&&val("nomor").indexOf("B/ND")===0)document.getElementById("nomor").value="B/    /HMS.05.03.02/ROINFOHAN";render()});
 document.getElementById("kosong").onclick=function(){try{localStorage.removeItem("siphan-buat-surat-v3")}catch(e){}setIsi(base())};
-document.getElementById("unduh").onclick=function(){var o=isi();var t=(o.jenis==="nota"?"NOTA DINAS\nNOMOR : ":"Nomor : ")+o.nomor+(adaLampiran(o)?"\nLampiran : "+o.lampiran:"")+"\nHal : "+o.hal+"\nKepada Yth. "+o.kepada+"\n\n1. Dasar:\n"+o.dasar+"\n\n2. "+o.pembuka+"\nhari/tanggal : "+o.hari+"\npukul : "+o.pukul+"\ntempat : "+o.tempat+"\npakaian : "+o.pakaian+"\n\n3. "+o.penutup+"\n\n"+o.jabatan+"\n\n\n"+o.nama+"\n"+o.pangkat+"\n\nTembusan:\n"+o.tembusan+(adaLampiran(o)&&o.tampilLampiran&&o.daftar.trim()?"\n\nDAFTAR PEJABAT YANG DI UNDANG\n"+o.daftar:"");
+document.getElementById("unduh").onclick=function(){var o=isi();var t=(o.jenis==="nota"?"NOTA DINAS\nNOMOR : ":"Nomor : ")+o.nomor+(adaLampiran(o)?"\nLampiran : "+o.lampiran:"")+"\nHal : "+o.hal+"\nKepada Yth. "+o.kepada+"\n\n1. Dasar:\n"+o.dasar+"\n\n2. "+o.pembuka+"\nhari/tanggal : "+o.hari+"\npukul : "+o.pukul+"\ntempat : "+o.tempat+"\npakaian : "+o.pakaian+"\n\n3. "+o.penutup+"\n\n"+o.jabatan+"\n\n\n"+o.nama+"\n"+o.pangkat+"\n\nTembusan:\n"+daftarTembusan(o).map(function(x,i,a){return (i+1)+". "+x+(i===a.length-1&&!/\.$/.test(x)?".":"")}).join("\n")+(adaLampiran(o)&&o.tampilLampiran&&o.daftar.trim()?"\n\nDAFTAR PEJABAT YANG DI UNDANG\n"+o.daftar:"");
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="surat-sip-han.txt";a.click()};
 var awal=base();try{var s=JSON.parse(localStorage.getItem("siphan-buat-surat-v3")||"null");if(s&&s.nomor)awal=s}catch(e){}
 setIsi(awal);
