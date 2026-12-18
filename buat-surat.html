@@ -4,10 +4,16 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,Helvetica,sans-serif;color:#fff;background:linear-gradient(160deg,#4a0d16,#6d1220 45%,#8a1a2b);padding:22px 14px 44px}
-.wrap{max-width:1180px;margin:0 auto}
+.wrap{max-width:1460px;margin:0 auto}
 a.kembali{display:inline-flex;min-height:44px;align-items:center;margin:0 10px 16px 0;padding:10px 18px;border-radius:999px;text-decoration:none;background:linear-gradient(90deg,#d9a441,#f3d27a);color:#4a0d16;font-weight:bold}
 h1{font-size:32px}.sub{color:#f6e3e3;margin:6px 0 20px;line-height:1.55}
-.grid{display:grid;grid-template-columns:1fr;gap:20px}@media(min-width:960px){.grid{grid-template-columns:430px 1fr}}
+.grid{display:grid;grid-template-columns:1fr;gap:20px}@media(min-width:960px){.grid{grid-template-columns:minmax(430px,540px) minmax(0,1fr);align-items:start}}
+.toolbar{background:linear-gradient(145deg,#fff,#fff6e8);color:#3a0a12;border:2px solid rgba(243,210,122,.85);border-radius:20px;padding:14px;margin:0 0 20px}
+.toolbar .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.toolbar .btn{width:auto;flex:1 1 190px;margin:0;padding:0 16px}
+.toolbar .kode{flex:2 1 260px;display:flex;gap:10px}.toolbar .kode input{flex:1;min-width:0}.toolbar .kode .btn{flex:0 1 150px}
+.toolbar #draftStatus{margin:10px 2px 0}.toolbar #daftarDraft{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.toolbar .draftItem{margin-top:10px}
+@media(max-width:640px){.toolbar .btn{flex:1 1 42%}.toolbar .kode{flex:1 1 100%}}
 .panel{background:linear-gradient(145deg,#fff,#fff6e8);color:#3a0a12;border:2px solid rgba(243,210,122,.85);border-radius:20px;padding:20px}
 .panel h2{color:#6d1220;margin-bottom:8px}
 label{display:block;font-size:13px;font-weight:bold;margin:13px 0 5px;color:#6d1220}
@@ -39,7 +45,7 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 .tembusan td{padding:0;vertical-align:top;text-align:left}
 .tembusan td.no{padding-right:18px}
 .kaki{text-align:center;margin-top:44px;font-size:11pt}
-.paraf{font-size:10pt;line-height:1.5;margin-top:18px}
+.paraf{font-size:10pt;line-height:1.5;margin-top:18px;cursor:move;touch-action:none;user-select:none;width:fit-content}.paraf:hover{outline:1.5px dashed #d9a441;outline-offset:4px}@media print{.paraf{outline:none!important}}
 .lampiran{page-break-before:always}
 .lampiran .kepala{margin-left:auto;width:52%;line-height:1.45}
 .lampiran h3{text-align:center;margin:34px 0 22px;font-size:12pt}
@@ -63,6 +69,13 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 <div class="noprint"><a class="kembali" href="index.html">← SIP-HAN</a><a class="kembali" href="https://jaket-berita.github.io/JAKET-BERITA/portal.html">← Kembali ke Portal</a>
 <h1>✉️ Buat <span style="color:#f3d27a">Surat</span></h1>
 </div>
+<div class="toolbar noprint"><div class="bar">
+<button class="btn gold" id="simpanDraft" type="button">Simpan Draft</button>
+<button class="btn" type="button" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+<button class="btn gold" id="unduh" type="button">Unduh Teks Surat</button>
+<div class="kode"><input id="kodeDraft" placeholder="Kode draf perangkat lain" aria-label="Kode draf"><button class="btn ghost" id="bukaKodeDraft" type="button">Buka Draft</button></div>
+<button class="btn ghost" id="muatDaftarDraft" type="button">Lihat Draft Tersimpan</button>
+</div><div id="draftStatus">Belum tersimpan ke Google Spreadsheet.</div><div id="daftarDraft"></div></div>
 <div class="grid">
 <section class="panel noprint"><h2>Isian Surat</h2>
 <label>Format surat</label><select id="jenis"><option value="nota">1. Nota Dinas</option><option value="dinas">2. Surat</option></select>
@@ -84,15 +97,7 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 <div id="daftarWrap"><label>Isian lampiran (tiap lampiran halaman baru)</label><div id="lampiranEditor"></div>
 <button class="btn gold small" id="tambahLampiran" type="button">+ Tambah Lampiran</button>
 <label class="chk"><input type="checkbox" id="tampilLampiran" checked> Tampilkan halaman lampiran</label></div>
-<div id="draftBox"><label>Draft di Google Spreadsheet</label>
-<button class="btn gold" id="simpanDraft" type="button">Simpan Draft</button>
-<div id="draftStatus">Belum tersimpan ke Google Spreadsheet.</div>
-<div class="row"><div><label>Kode draf (perangkat lain)</label><input id="kodeDraft" placeholder="Contoh: A1B2C3D4E5F6G7H8"></div><div><label>&nbsp;</label><button class="btn ghost" id="bukaKodeDraft" type="button" style="margin-top:0">Buka Draft</button></div></div>
-<button class="btn ghost" id="muatDaftarDraft" type="button">Lihat Draft Tersimpan</button>
-<div id="daftarDraft"></div></div>
-<label class="chk"><input type="checkbox" id="paraf"> Tampilkan blok paraf</label>
-<button class="btn" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
-<button class="btn gold" id="unduh">Unduh Teks Surat</button>
+<label class="chk"><input type="checkbox" id="paraf"> Tampilkan blok paraf (seret bloknya di pratinjau untuk menggeser, klik dua kali untuk kembali)</label>
 <button class="btn ghost" id="kosong">Kosongkan Draf (kembali ke Nota Dinas)</button>
 </section>
 <section><div class="paper" id="paper"></div></section>
@@ -104,7 +109,7 @@ var DASAR=["Undang-Undang Nomor 40 Tahun 1999 tentang Pers.",
 "Perintah Lisan Wamenhan RI Bidang Logistik, Industri Pertahanan, dan Teknologi kepada Karo Infohan Setjen Kemhan tanggal 27 November 2026 tentang Penyelenggaraan Pembekalan Awak Media tentang Prosedur Kedaruratan di Daerah Rawan yang dilaksanakan di PMPP TNI, Sentul, Kabupaten Bogor, Jawa Barat."].join("\n");
 var TEMPAT="Pusat Misi Pemeliharaan Perdamaian TNI (PMPP TNI)\nJl. Garuda No. 2 No. 6, RT.03/RW.01, Tangkil,\nKec. Citeureup, Kabupaten Bogor, Jawa Barat";
 var DAFTAR=["Komandan PMPP TNI","Wakil Komandan PMPP TNI","Inspektur PMPP TNI","Direktur Pembinaan Perencanaan PMPP TNI","Direktur Pembinaan Operasi PMPP TNI","Direktur Pembinaan Logistik PMPP TNI","Direktur Kerja Sama Internasional PMPP TNI","Direktur Pembinaan Latihan","Direktur Pembinaan Personel","Komandan Satuan Latihan","Komandan Detasemen Markas","Komandan Pusat Simulasi Operasi Pemeliharaan Perdamaian"].join("\n");
-function base(){return{jenis:"nota",nomor:"B/ND/    /XII/2026/ROINFOHAN",tanggal:"Desember 2026",klasifikasi:"Biasa",lampiran:"-",lampiranPilihan:"-",lampiranManual:"",tampilLampiran:true,hal:"Undangan Pembukaan Kegiatan Pembekalan Awak Media.",kepada:"Para Kabag Biro Infohan Setjen Kemhan",kota:"Bogor",dari:"Karo Infohan Setjen Kemhan",dasar:DASAR,pembuka:"Sehubungan dasar tersebut di atas, bersama ini disampaikan kepada Para Kabag Biro Infohan untuk menghadiri acara Pembukaan Pembekalan Kepada Awak Media tentang Prosedur Kedaruratan di Daerah Rawan TA. 2026, yang akan dilaksanakan pada:",hari:"Sabtu, 12 Desember 2026",pukul:"13.00 WIB s.d. selesai",tempat:TEMPAT,pakaian:"PDL Prima TNI, Topi Pet",penutup:"Demikian mohon menjadikan periksa.",jabatan:"a.n. Kepala Biro Informasi Pertahanan,\nKepala Bagian Pemberitaan\nSelaku\nKomandan Latihan,",nama:"Dikson Trisedyo, S.H., M.M.",pangkat:"Kolonel Inf NRP. 11980040690974",tembusan:"Karo Infohan Setjen Kemhan.",daftar:"",lampiranItems:[],paraf:false}}
+function base(){return{jenis:"nota",nomor:"B/ND/    /XII/2026/ROINFOHAN",tanggal:"Desember 2026",klasifikasi:"Biasa",lampiran:"-",lampiranPilihan:"-",lampiranManual:"",tampilLampiran:true,hal:"Undangan Pembukaan Kegiatan Pembekalan Awak Media.",kepada:"Para Kabag Biro Infohan Setjen Kemhan",kota:"Bogor",dari:"Karo Infohan Setjen Kemhan",dasar:DASAR,pembuka:"Sehubungan dasar tersebut di atas, bersama ini disampaikan kepada Para Kabag Biro Infohan untuk menghadiri acara Pembukaan Pembekalan Kepada Awak Media tentang Prosedur Kedaruratan di Daerah Rawan TA. 2026, yang akan dilaksanakan pada:",hari:"Sabtu, 12 Desember 2026",pukul:"13.00 WIB s.d. selesai",tempat:TEMPAT,pakaian:"PDL Prima TNI, Topi Pet",penutup:"Demikian mohon menjadikan periksa.",jabatan:"a.n. Kepala Biro Informasi Pertahanan,\nKepala Bagian Pemberitaan\nSelaku\nKomandan Latihan,",nama:"Dikson Trisedyo, S.H., M.M.",pangkat:"Kolonel Inf NRP. 11980040690974",tembusan:"Karo Infohan Setjen Kemhan.",daftar:"",lampiranItems:[],paraf:false,parafGeser:{x:0,y:0}}}
 var F=["jenis","nomor","tanggal","klasifikasi","lampiranPilihan","lampiranManual","hal","kepada","kota","dari","dasar","pembuka","hari","pukul","tempat","pakaian","penutup","jabatan","nama","pangkat","tembusan"];
 var PENANDA_CEPAT={dikson:{jabatan:"a.n. Kepala Biro Informasi Pertahanan,\nKepala Bagian Pemberitaan\nSelaku\nKomandan Latihan,",nama:"Dikson Trisedyo, S.H., M.M.",pangkat:"Kolonel Inf NRP. 11980040690974"}};
 function cocokPenandaCepat(){var p=PENANDA_CEPAT.dikson;return val("jabatan")===p.jabatan&&val("nama")===p.nama&&val("pangkat")===p.pangkat?"dikson":"manual"}
@@ -112,7 +117,8 @@ function sinkronPenandaCepat(){document.getElementById("penandaCepat").value=coc
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function br(s){return esc(s).replace(/\n/g,"<br>")}
 function val(id){return document.getElementById(id).value}
-function isi(){var o={paraf:document.getElementById("paraf").checked,tampilLampiran:document.getElementById("tampilLampiran").checked};F.forEach(function(k){o[k]=val(k)});o.lampiran=o.lampiranPilihan==="manual"?(o.lampiranManual.trim()||"-"):o.lampiranPilihan;o.lampiranItems=JSON.parse(JSON.stringify(lampiranItems));o.daftar=lampiranItems.length?lampiranItems[0].isi:"";return o}
+var parafGeser={x:0,y:0};
+function isi(){var o={paraf:document.getElementById("paraf").checked,parafGeser:{x:parafGeser.x,y:parafGeser.y},tampilLampiran:document.getElementById("tampilLampiran").checked};F.forEach(function(k){o[k]=val(k)});o.lampiran=o.lampiranPilihan==="manual"?(o.lampiranManual.trim()||"-"):o.lampiranPilihan;o.lampiranItems=JSON.parse(JSON.stringify(lampiranItems));o.daftar=lampiranItems.length?lampiranItems[0].isi:"";return o}
 function adaLampiran(o){return o.lampiran&&o.lampiran.trim()!=="-"}
 var lampiranItems=[];
 function romawi(n){var t=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]],r="";t.forEach(function(x){while(n>=x[0]){r+=x[1];n-=x[0]}});return r}
@@ -141,8 +147,8 @@ if(Array.isArray(o.lampiranItems)&&o.lampiranItems.length)lampiranItems=o.lampir
 else if(o.daftar&&String(o.daftar).trim())lampiranItems=[{jenis:"daftar",judul:"DAFTAR PEJABAT YANG DI UNDANG",isi:String(o.daftar)}];
 else lampiranItems=[];
 var n=pilihanKeJumlah(o.lampiranPilihan||"-");if(lampiranItems.length&&n===0){o.lampiranPilihan=jumlahKePilihan(lampiranItems.length)}else if(n>lampiranItems.length){while(lampiranItems.length<n)lampiranItems.push(buatItemLampiran())}
-F.forEach(function(k){if(o[k]!==undefined)document.getElementById(k).value=o[k]});document.getElementById("paraf").checked=!!o.paraf;document.getElementById("tampilLampiran").checked=o.tampilLampiran!==false;renderEditorLampiran();render()}
-function parafHtml(){return '<div class="paraf">Paraf :<br>1. Kabag Pemberitaan&nbsp;&nbsp;&nbsp;&nbsp;:<br>2. Kabag Minu dan Arsip&nbsp;&nbsp;:<br>3. Kasubbag Hubmedmas&nbsp;:<br>4. Kasubbag TU&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:<br><br>Paraf:<br>1. Kasubbag TU Biro :<br>2. Kasubbag Medmas :</div>'}
+F.forEach(function(k){if(o[k]!==undefined)document.getElementById(k).value=o[k]});document.getElementById("paraf").checked=!!o.paraf;parafGeser={x:+((o.parafGeser||{}).x)||0,y:+((o.parafGeser||{}).y)||0};document.getElementById("tampilLampiran").checked=o.tampilLampiran!==false;renderEditorLampiran();render()}
+function parafHtml(){return '<div class="paraf" title="Seret untuk menggeser blok paraf" style="transform:translate('+parafGeser.x+'mm,'+parafGeser.y+'mm)">Paraf :<br>1. Kabag Pemberitaan&nbsp;&nbsp;&nbsp;&nbsp;:<br>2. Kabag Minu dan Arsip&nbsp;&nbsp;:<br>3. Kasubbag Hubmedmas&nbsp;:<br>4. Kasubbag TU&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:<br><br>Paraf:<br>1. Kasubbag TU Biro :<br>2. Kasubbag Medmas :</div>'}
 function ttd(o,tanggalDulu){return '<div class="ttd">'+(tanggalDulu?"Jakarta,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"+esc(o.tanggal)+"<br>":"")+br(o.jabatan)+'<div class="ruang"></div>'+esc(o.nama)+"<br>"+esc(o.pangkat)+"</div>"}
 function badan(o){
  var dasar=o.dasar.split("\n").filter(Boolean).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
@@ -192,6 +198,18 @@ document.getElementById("paper").addEventListener("input",function(e){var el=e.t
  if(a){var p=a.split(":"),it=lampiranItems[+p[0]];if(!it)return;var baris=String(it.isi||"").split("\n");while(baris.length<=+p[1])baris.push("");var sel=baris[+p[1]].split("|").map(function(x){return x.trim()});while(sel.length<=+p[2])sel.push("");sel[+p[2]]=teks;baris[+p[1]]=sel.join(" | ");it.isi=baris.join("\n");var ta=document.querySelector('[data-lamp-isi="'+p[0]+'"]');if(ta)ta.value=it.isi}
  if(b){var q=b.split(":"),it2=lampiranItems[+q[0]];if(!it2)return;if(!Array.isArray(it2.kepala)){var th=el.parentNode.querySelectorAll("th");it2.kepala=[];for(var i=1;i<th.length;i++)it2.kepala.push(th[i].innerText.trim())}it2.kepala[+q[1]]=teks}
  try{localStorage.setItem("siphan-buat-surat-v3",JSON.stringify(isi()))}catch(err){}jadwalAutosave()});
+
+/* Blok paraf bisa diseret bebas seperti SIAP-GAS-HAN: geser memakai
+   transform sehingga tata letak/halaman/cetakan tidak terganggu.
+   Posisi (mm) tersimpan di draf browser dan Simpan Draft. */
+(function(){var paper=document.getElementById("paper"),seret=null;
+function simpanPosisiParaf(){try{localStorage.setItem("siphan-buat-surat-v3",JSON.stringify(isi()))}catch(e){}jadwalAutosave()}
+paper.addEventListener("pointerdown",function(e){var el=e.target.closest?e.target.closest(".paraf"):null;if(!el)return;e.preventDefault();seret={id:e.pointerId,x0:e.clientX,y0:e.clientY,dx:parafGeser.x,dy:parafGeser.y};if(el.setPointerCapture)try{el.setPointerCapture(e.pointerId)}catch(err){}});
+paper.addEventListener("pointermove",function(e){if(!seret||e.pointerId!==seret.id)return;var mm=25.4/96;parafGeser.x=Math.round((seret.dx+(e.clientX-seret.x0)*mm)*10)/10;parafGeser.y=Math.round((seret.dy+(e.clientY-seret.y0)*mm)*10)/10;paper.querySelectorAll(".paraf").forEach(function(el){el.style.transform="translate("+parafGeser.x+"mm,"+parafGeser.y+"mm)"})});
+function selesai(e){if(!seret||e.pointerId!==seret.id)return;seret=null;simpanPosisiParaf()}
+paper.addEventListener("pointerup",selesai);paper.addEventListener("pointercancel",selesai);
+paper.addEventListener("dblclick",function(e){var el=e.target.closest?e.target.closest(".paraf"):null;if(!el)return;parafGeser={x:0,y:0};paper.querySelectorAll(".paraf").forEach(function(x){x.style.transform="translate(0mm,0mm)"});simpanPosisiParaf()});
+})();
 F.concat(["paraf","tampilLampiran"]).forEach(function(k){document.getElementById(k).addEventListener("input",render);document.getElementById(k).addEventListener("change",render)});
 document.getElementById("penandaCepat").addEventListener("change",function(){var p=PENANDA_CEPAT[this.value];if(p){document.getElementById("jabatan").value=p.jabatan;document.getElementById("nama").value=p.nama;document.getElementById("pangkat").value=p.pangkat}render()});
 document.getElementById("jenis").addEventListener("change",function(){if(this.value==="nota"&&val("nomor").indexOf("HMS")>-1)document.getElementById("nomor").value="B/ND/    /XII/2026/ROINFOHAN";if(this.value==="dinas"&&val("nomor").indexOf("B/ND")===0)document.getElementById("nomor").value="B/    /HMS.05.03.02/ROINFOHAN";render()});

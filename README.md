@@ -49,3 +49,12 @@ Daftar draft tersimpan bisa dibuka lagi; di perangkat lain, buka dengan
   men-deploy backend. Untuk surat sangat rahasia, pertimbangkan tidak
   memakai Simpan Draft.
 - Maksimal 100 draf per perangkat, 20 lampiran per surat.
+
+### Blok paraf bisa digeser
+
+Centang **Tampilkan blok paraf**, lalu seret blok paraf langsung di
+pratinjau surat (klik dua kali untuk mengembalikan ke posisi awal).
+Geseran memakai transform sehingga halaman/cetakan tidak terganggu,
+dan posisinya tersimpan di draf browser serta ikut Simpan Draft ke
+Google Spreadsheet (`parafGeser`). Backend perlu dideploy ulang versi
+baru agar posisi paraf tidak terbuang saat disimpan ke spreadsheet.

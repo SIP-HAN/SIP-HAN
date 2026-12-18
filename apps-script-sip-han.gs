@@ -95,6 +95,9 @@ function sanitize_(raw) {
   raw = (raw && typeof raw === 'object') ? raw : {};
   FIELDS.forEach(function(k) { if (raw[k] !== undefined) data[k] = clean_(raw[k]); });
   data.paraf = !!raw.paraf;
+  var pg = (raw.parafGeser && typeof raw.parafGeser === 'object') ? raw.parafGeser : {};
+  function clampGeser_(v) { v = Number(v) || 0; return Math.max(-120, Math.min(120, Math.round(v * 10) / 10)); }
+  data.parafGeser = {x: clampGeser_(pg.x), y: clampGeser_(pg.y)};
   data.tampilLampiran = raw.tampilLampiran !== false;
   var items = Array.isArray(raw.lampiranItems) ? raw.lampiranItems : [];
   data.lampiranItems = items.slice(0, 20).map(function(it) {
