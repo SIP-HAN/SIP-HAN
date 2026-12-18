@@ -44,13 +44,17 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 .lampiran .kepala{margin-left:auto;width:52%;line-height:1.45}
 .lampiran h3{text-align:center;margin:34px 0 22px;font-size:12pt}
 .lampiran ol{margin-left:22px}.lampiran li{margin-bottom:16px;padding-left:10px}
+.lampiran .isiLampiran{text-align:justify}.lampiran .isiLampiran p{margin-bottom:14px}
+.lampCard{border:1.5px solid #d9b8a6;border-radius:14px;padding:12px;margin-top:12px;background:#fffaf2}.lampCard h3{color:#6d1220;font-size:15px}
+.btn.small{min-height:44px;font-size:15px;margin-top:10px}.draftItem{display:flex;gap:8px;align-items:center;border:1.5px solid #d9b8a6;border-radius:12px;padding:10px;margin-top:8px;background:#fff}.draftItem .grow{flex:1;min-width:0}.draftItem small{color:#7a5a4a}.draftItem button{border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:bold;cursor:pointer;background:#7a1626;color:#fff}.draftItem button.hapus{background:#fff;color:#a51f34;border:1.5px solid #d9b8a6}
+#draftStatus{font-size:14px;margin-top:10px;line-height:1.5;color:#6d1220}
 @media(max-width:640px){.paper{padding:16mm 10mm 16mm 12mm;font-size:11pt}.meta{grid-template-columns:1fr}.kv{grid-template-columns:70px 8px minmax(0,1fr)}.ttd{width:70%}.tembusan{margin-top:18px}.kvnota{margin-left:0}}
 @page{size:A4;margin:22mm 20mm 20mm 25mm}
-@media print{body{background:#fff;padding:0}.noprint{display:none!important}.grid{display:block}.paper{box-shadow:none;min-height:auto;padding:0;font-size:12pt}}
+@media print{.lampiran{break-before:page}body{background:#fff;padding:0}.noprint{display:none!important}.grid{display:block}.paper{box-shadow:none;min-height:auto;padding:0;font-size:12pt}}
 </style></head><body><div class="wrap">
 <div class="noprint"><a class="kembali" href="index.html">← SIP-HAN</a><a class="kembali" href="https://jaket-berita.github.io/JAKET-BERITA/portal.html">← Kembali ke Portal</a>
 <h1>✉️ Buat <span style="color:#f3d27a">Surat</span></h1>
-<p class="sub">Format persis contoh Biro Infohan: Nota Dinas dan Surat. Ketik tujuan surat manual, ubah isinya, pratinjau A4 langsung berubah, lalu cetak atau simpan PDF. Draf tersimpan otomatis di browser ini.</p></div>
+<p class="sub">Format persis contoh Biro Infohan: Nota Dinas dan Surat. Ketik tujuan surat manual, ubah isinya, pratinjau A4 langsung berubah, lalu cetak atau simpan PDF. Tekan Simpan Draft agar tersimpan di Google Spreadsheet dan bisa dibuka di perangkat lain dengan kode draf.</p></div>
 <div class="grid">
 <section class="panel noprint"><h2>Isian Surat</h2>
 <label>Format surat</label><select id="jenis"><option value="nota">1. Nota Dinas</option><option value="dinas">2. Surat</option></select>
@@ -69,8 +73,15 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 <label>Jabatan penanda tangan (satu baris per baris)</label><textarea id="jabatan"></textarea>
 <div class="row"><div><label>Nama penanda tangan</label><input id="nama"></div><div><label>Pangkat/NRP</label><input id="pangkat"></div></div>
 <label>Tembusan (satu per baris, BP otomatis paling akhir)</label><textarea id="tembusan"></textarea>
-<div id="daftarWrap"><label>Daftar lampiran pejabat (isi bila ada lampiran)</label><textarea id="daftar" style="min-height:130px"></textarea>
+<div id="daftarWrap"><label>Isian lampiran (tiap lampiran halaman baru)</label><div id="lampiranEditor"></div>
+<button class="btn gold small" id="tambahLampiran" type="button">+ Tambah Lampiran</button>
 <label class="chk"><input type="checkbox" id="tampilLampiran" checked> Tampilkan halaman lampiran</label></div>
+<div id="draftBox"><label>Draft di Google Spreadsheet</label>
+<button class="btn gold" id="simpanDraft" type="button">Simpan Draft</button>
+<div id="draftStatus">Belum tersimpan ke Google Spreadsheet.</div>
+<div class="row"><div><label>Kode draf (perangkat lain)</label><input id="kodeDraft" placeholder="Contoh: A1B2C3D4E5F6G7H8"></div><div><label>&nbsp;</label><button class="btn ghost" id="bukaKodeDraft" type="button" style="margin-top:0">Buka Draft</button></div></div>
+<button class="btn ghost" id="muatDaftarDraft" type="button">Lihat Draft Tersimpan</button>
+<div id="daftarDraft"></div></div>
 <label class="chk"><input type="checkbox" id="paraf"> Tampilkan blok paraf</label>
 <button class="btn" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
 <button class="btn gold" id="unduh">Unduh Teks Surat</button>
@@ -85,14 +96,30 @@ var DASAR=["Undang-Undang Nomor 40 Tahun 1999 tentang Pers.",
 "Perintah Lisan Wamenhan RI Bidang Logistik, Industri Pertahanan, dan Teknologi kepada Karo Infohan Setjen Kemhan tanggal 27 November 2026 tentang Penyelenggaraan Pembekalan Awak Media tentang Prosedur Kedaruratan di Daerah Rawan yang dilaksanakan di PMPP TNI, Sentul, Kabupaten Bogor, Jawa Barat."].join("\n");
 var TEMPAT="Pusat Misi Pemeliharaan Perdamaian TNI (PMPP TNI)\nJl. Garuda No. 2 No. 6, RT.03/RW.01, Tangkil,\nKec. Citeureup, Kabupaten Bogor, Jawa Barat";
 var DAFTAR=["Komandan PMPP TNI","Wakil Komandan PMPP TNI","Inspektur PMPP TNI","Direktur Pembinaan Perencanaan PMPP TNI","Direktur Pembinaan Operasi PMPP TNI","Direktur Pembinaan Logistik PMPP TNI","Direktur Kerja Sama Internasional PMPP TNI","Direktur Pembinaan Latihan","Direktur Pembinaan Personel","Komandan Satuan Latihan","Komandan Detasemen Markas","Komandan Pusat Simulasi Operasi Pemeliharaan Perdamaian"].join("\n");
-function base(){return{jenis:"nota",nomor:"B/ND/    /XII/2026/ROINFOHAN",tanggal:"Desember 2026",klasifikasi:"Biasa",lampiran:"-",lampiranPilihan:"-",lampiranManual:"",tampilLampiran:true,hal:"Undangan Pembukaan Kegiatan Pembekalan Awak Media.",kepada:"Para Kabag Biro Infohan Setjen Kemhan",kota:"Bogor",dari:"Karo Infohan Setjen Kemhan",dasar:DASAR,pembuka:"Sehubungan dasar tersebut di atas, bersama ini disampaikan kepada Para Kabag Biro Infohan untuk menghadiri acara Pembukaan Pembekalan Kepada Awak Media tentang Prosedur Kedaruratan di Daerah Rawan TA. 2026, yang akan dilaksanakan pada:",hari:"Sabtu, 12 Desember 2026",pukul:"13.00 WIB s.d. selesai",tempat:TEMPAT,pakaian:"PDL Prima TNI, Topi Pet",penutup:"Demikian mohon menjadikan periksa.",jabatan:"a.n. Kepala Biro Informasi Pertahanan,\nKepala Bagian Pemberitaan\nSelaku\nKomandan Latihan,",nama:"Dikson Trisedyo, S.H., M.M.",pangkat:"Kolonel Inf NRP. 11980040690974",tembusan:"Karo Infohan Setjen Kemhan.",daftar:"",paraf:false}}
-var F=["jenis","nomor","tanggal","klasifikasi","lampiranPilihan","lampiranManual","hal","kepada","kota","dari","dasar","pembuka","hari","pukul","tempat","pakaian","penutup","jabatan","nama","pangkat","tembusan","daftar"];
+function base(){return{jenis:"nota",nomor:"B/ND/    /XII/2026/ROINFOHAN",tanggal:"Desember 2026",klasifikasi:"Biasa",lampiran:"-",lampiranPilihan:"-",lampiranManual:"",tampilLampiran:true,hal:"Undangan Pembukaan Kegiatan Pembekalan Awak Media.",kepada:"Para Kabag Biro Infohan Setjen Kemhan",kota:"Bogor",dari:"Karo Infohan Setjen Kemhan",dasar:DASAR,pembuka:"Sehubungan dasar tersebut di atas, bersama ini disampaikan kepada Para Kabag Biro Infohan untuk menghadiri acara Pembukaan Pembekalan Kepada Awak Media tentang Prosedur Kedaruratan di Daerah Rawan TA. 2026, yang akan dilaksanakan pada:",hari:"Sabtu, 12 Desember 2026",pukul:"13.00 WIB s.d. selesai",tempat:TEMPAT,pakaian:"PDL Prima TNI, Topi Pet",penutup:"Demikian mohon menjadikan periksa.",jabatan:"a.n. Kepala Biro Informasi Pertahanan,\nKepala Bagian Pemberitaan\nSelaku\nKomandan Latihan,",nama:"Dikson Trisedyo, S.H., M.M.",pangkat:"Kolonel Inf NRP. 11980040690974",tembusan:"Karo Infohan Setjen Kemhan.",daftar:"",lampiranItems:[],paraf:false}}
+var F=["jenis","nomor","tanggal","klasifikasi","lampiranPilihan","lampiranManual","hal","kepada","kota","dari","dasar","pembuka","hari","pukul","tempat","pakaian","penutup","jabatan","nama","pangkat","tembusan"];
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function br(s){return esc(s).replace(/\n/g,"<br>")}
 function val(id){return document.getElementById(id).value}
-function isi(){var o={paraf:document.getElementById("paraf").checked,tampilLampiran:document.getElementById("tampilLampiran").checked};F.forEach(function(k){o[k]=val(k)});o.lampiran=o.lampiranPilihan==="manual"?(o.lampiranManual.trim()||"-"):o.lampiranPilihan;return o}
+function isi(){var o={paraf:document.getElementById("paraf").checked,tampilLampiran:document.getElementById("tampilLampiran").checked};F.forEach(function(k){o[k]=val(k)});o.lampiran=o.lampiranPilihan==="manual"?(o.lampiranManual.trim()||"-"):o.lampiranPilihan;o.lampiranItems=JSON.parse(JSON.stringify(lampiranItems));o.daftar=lampiranItems.length?lampiranItems[0].isi:"";return o}
 function adaLampiran(o){return o.lampiran&&o.lampiran.trim()!=="-"}
-function setIsi(o){if(o.lampiranPilihan===undefined&&o.lampiran!==undefined){var p=["-","Satu lembar","Dua lembar","Tiga lembar"];if(p.indexOf(o.lampiran)>-1)o.lampiranPilihan=o.lampiran;else{o.lampiranPilihan="manual";o.lampiranManual=o.lampiran}}F.forEach(function(k){if(o[k]!==undefined)document.getElementById(k).value=o[k]});document.getElementById("paraf").checked=!!o.paraf;document.getElementById("tampilLampiran").checked=o.tampilLampiran!==false;render()}
+var lampiranItems=[];
+function romawi(n){var t=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]],r="";t.forEach(function(x){while(n>=x[0]){r+=x[1];n-=x[0]}});return r}
+function judulLampiran(i,total){return total<=1?"Lampiran":"Lampiran "+romawi(i+1)}
+function jumlahKePilihan(n){return n<=0?"-":n===1?"Satu lembar":n===2?"Dua lembar":n===3?"Tiga lembar":"manual"}
+function pilihanKeJumlah(p){return p==="Satu lembar"?1:p==="Dua lembar"?2:p==="Tiga lembar"?3:p==="manual"?Math.max(lampiranItems.length,1):0}
+function buatItemLampiran(){return{judul:lampiranItems.length?"":"DAFTAR PEJABAT YANG DI UNDANG",isi:lampiranItems.length?"":DAFTAR}}
+function samakanJumlahLampiran(n){while(lampiranItems.length<n)lampiranItems.push(buatItemLampiran());lampiranItems=lampiranItems.slice(0,n);renderEditorLampiran()}
+function renderEditorLampiran(){var w=document.getElementById("lampiranEditor");w.innerHTML=lampiranItems.map(function(it,i){return '<div class="lampCard"><h3>'+judulLampiran(i,lampiranItems.length)+'</h3><label>Judul lampiran</label><input data-lamp-judul="'+i+'" value="'+esc(it.judul).replace(/"/g,"&quot;")+'"><label>Isi lampiran (satu butir/baris per baris)</label><textarea data-lamp-isi="'+i+'" style="min-height:120px">'+esc(it.isi)+'</textarea><button class="btn ghost small" type="button" data-lamp-hapus="'+i+'">Hapus Lampiran Ini</button></div>'}).join("");
+w.querySelectorAll("[data-lamp-judul]").forEach(function(el){el.addEventListener("input",function(){lampiranItems[+el.getAttribute("data-lamp-judul")].judul=el.value;render()})});
+w.querySelectorAll("[data-lamp-isi]").forEach(function(el){el.addEventListener("input",function(){lampiranItems[+el.getAttribute("data-lamp-isi")].isi=el.value;render()})});
+w.querySelectorAll("[data-lamp-hapus]").forEach(function(el){el.addEventListener("click",function(){lampiranItems.splice(+el.getAttribute("data-lamp-hapus"),1);var p=jumlahKePilihan(lampiranItems.length);document.getElementById("lampiranPilihan").value=p;if(p==="manual")document.getElementById("lampiranManual").value=lampiranItems.length+" lembar";renderEditorLampiran();render()})})}
+function setIsi(o){o=JSON.parse(JSON.stringify(o||{}));if(o.lampiranPilihan===undefined&&o.lampiran!==undefined){var p=["-","Satu lembar","Dua lembar","Tiga lembar"];if(p.indexOf(o.lampiran)>-1)o.lampiranPilihan=o.lampiran;else{o.lampiranPilihan="manual";o.lampiranManual=o.lampiran}}
+if(Array.isArray(o.lampiranItems)&&o.lampiranItems.length)lampiranItems=o.lampiranItems.map(function(it){return{judul:String(it.judul||""),isi:String(it.isi||"")}});
+else if(o.daftar&&String(o.daftar).trim())lampiranItems=[{judul:"DAFTAR PEJABAT YANG DI UNDANG",isi:String(o.daftar)}];
+else lampiranItems=[];
+var n=pilihanKeJumlah(o.lampiranPilihan||"-");if(lampiranItems.length&&n===0){o.lampiranPilihan=jumlahKePilihan(lampiranItems.length)}else if(n>lampiranItems.length){while(lampiranItems.length<n)lampiranItems.push(buatItemLampiran())}
+F.forEach(function(k){if(o[k]!==undefined)document.getElementById(k).value=o[k]});document.getElementById("paraf").checked=!!o.paraf;document.getElementById("tampilLampiran").checked=o.tampilLampiran!==false;renderEditorLampiran();render()}
 function parafHtml(){return '<div class="paraf">Paraf :<br>1. Kabag Pemberitaan&nbsp;&nbsp;&nbsp;&nbsp;:<br>2. Kabag Minu dan Arsip&nbsp;&nbsp;:<br>3. Kasubbag Hubmedmas&nbsp;:<br>4. Kasubbag TU&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:<br><br>Paraf:<br>1. Kasubbag TU Biro :<br>2. Kasubbag Medmas :</div>'}
 function ttd(o,tanggalDulu){return '<div class="ttd">'+(tanggalDulu?"Jakarta,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"+esc(o.tanggal)+"<br>":"")+br(o.jabatan)+'<div class="ruang"></div>'+esc(o.nama)+"<br>"+esc(o.pangkat)+"</div>"}
 function badan(o){
@@ -117,18 +144,51 @@ function render(){
   '<div class="kaki">Jalan Medan Merdeka Barat No. 13-14, Jakarta Pusat No. Telp. 021-3803363</div>';
  }
  if(o.paraf)h+=parafHtml();
- if(adaLampiran(o)&&o.tampilLampiran&&o.daftar.trim()){
-  h+='<div class="lampiran"><div class="kepala">Lampiran Surat Karo Infohan Setjen Kemhan<br>Nomor&nbsp;&nbsp;&nbsp;: '+esc(o.nomor)+'<br>Tanggal :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'+esc(o.tanggal)+'</div>'+
-  '<h3>DAFTAR PEJABAT YANG DI UNDANG</h3><ol>'+o.daftar.split("\n").filter(Boolean).map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>"+ttd(o,false)+(o.paraf?parafHtml():"")+"</div>";
+ if(adaLampiran(o)&&o.tampilLampiran&&lampiranItems.length){
+  lampiranItems.forEach(function(it,i){
+   var baris=String(it.isi||"").split("\n").filter(function(x){return x.trim()});
+   var isiHtml=/DAFTAR/i.test(it.judul||"")?("<ol>"+baris.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>"):('<div class="isiLampiran">'+baris.map(function(x){return "<p>"+esc(x)+"</p>"}).join("")+"</div>");
+   h+='<div class="lampiran"><div class="kepala">'+judulLampiran(i,lampiranItems.length)+' Surat Karo Infohan Setjen Kemhan<br>Nomor&nbsp;&nbsp;&nbsp;: '+esc(o.nomor)+'<br>Tanggal :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'+esc(o.tanggal)+'</div>'+
+   "<h3>"+esc((it.judul||"").toUpperCase())+"</h3>"+isiHtml+ttd(o,false)+(o.paraf?parafHtml():"")+"</div>";
+  });
  }
  document.getElementById("paper").innerHTML=h;document.getElementById("lampiranManualWrap").style.display=o.lampiranPilihan==="manual"?"block":"none";document.getElementById("daftarWrap").style.display=adaLampiran(o)?"block":"none";
- try{localStorage.setItem("siphan-buat-surat-v3",JSON.stringify(o))}catch(e){}
+ try{localStorage.setItem("siphan-buat-surat-v3",JSON.stringify(o))}catch(e){}jadwalAutosave()
 }
 F.concat(["paraf","tampilLampiran"]).forEach(function(k){document.getElementById(k).addEventListener("input",render);document.getElementById(k).addEventListener("change",render)});
 document.getElementById("jenis").addEventListener("change",function(){if(this.value==="nota"&&val("nomor").indexOf("HMS")>-1)document.getElementById("nomor").value="B/ND/    /XII/2026/ROINFOHAN";if(this.value==="dinas"&&val("nomor").indexOf("B/ND")===0)document.getElementById("nomor").value="B/    /HMS.05.03.02/ROINFOHAN";render()});
-document.getElementById("kosong").onclick=function(){try{localStorage.removeItem("siphan-buat-surat-v3")}catch(e){}setIsi(base())};
-document.getElementById("unduh").onclick=function(){var o=isi();var t=(o.jenis==="nota"?"NOTA DINAS\nNOMOR : ":"Nomor : ")+o.nomor+(adaLampiran(o)?"\nLampiran : "+o.lampiran:"")+"\nHal : "+o.hal+"\nKepada Yth. "+o.kepada+"\n\n1. Dasar:\n"+o.dasar+"\n\n2. "+o.pembuka+"\nhari/tanggal : "+o.hari+"\npukul : "+o.pukul+"\ntempat : "+o.tempat+"\npakaian : "+o.pakaian+"\n\n3. "+o.penutup+"\n\n"+o.jabatan+"\n\n\n"+o.nama+"\n"+o.pangkat+"\n\nTembusan:\n"+daftarTembusan(o).map(function(x,i,a){return (i+1)+". "+x+(i===a.length-1&&!/\.$/.test(x)?".":"")}).join("\n")+(adaLampiran(o)&&o.tampilLampiran&&o.daftar.trim()?"\n\nDAFTAR PEJABAT YANG DI UNDANG\n"+o.daftar:"");
+document.getElementById("lampiranPilihan").addEventListener("change",function(){samakanJumlahLampiran(pilihanKeJumlah(this.value));render()});
+document.getElementById("tambahLampiran").onclick=function(){lampiranItems.push(buatItemLampiran());var p=jumlahKePilihan(lampiranItems.length);document.getElementById("lampiranPilihan").value=p;if(p==="manual")document.getElementById("lampiranManual").value=lampiranItems.length+" lembar";renderEditorLampiran();render()};
+document.getElementById("kosong").onclick=function(){try{localStorage.removeItem("siphan-buat-surat-v3")}catch(e){}draftId="";setStatusDraft("Belum tersimpan ke Google Spreadsheet.");setIsi(base())};
+document.getElementById("unduh").onclick=function(){var o=isi();var t=(o.jenis==="nota"?"NOTA DINAS\nNOMOR : ":"Nomor : ")+o.nomor+(adaLampiran(o)?"\nLampiran : "+o.lampiran:"")+"\nHal : "+o.hal+"\nKepada Yth. "+o.kepada+"\n\n1. Dasar:\n"+o.dasar+"\n\n2. "+o.pembuka+"\nhari/tanggal : "+o.hari+"\npukul : "+o.pukul+"\ntempat : "+o.tempat+"\npakaian : "+o.pakaian+"\n\n3. "+o.penutup+"\n\n"+o.jabatan+"\n\n\n"+o.nama+"\n"+o.pangkat+"\n\nTembusan:\n"+daftarTembusan(o).map(function(x,i,a){return (i+1)+". "+x+(i===a.length-1&&!/\.$/.test(x)?".":"")}).join("\n")+(adaLampiran(o)&&o.tampilLampiran?lampiranItems.map(function(it,i){return "\n\n"+judulLampiran(i,lampiranItems.length).toUpperCase()+"\n"+(it.judul||"")+"\n"+it.isi}).join(""):"");
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="surat-sip-han.txt";a.click()};
+
+/* ===== Simpan Draft ke Google Spreadsheet =====
+   Isi URL deployment Apps Script (berakhir /exec) sesudah deploy.
+   Tanpa login: kode perangkat acak di browser = pemilik draf;
+   kode draf = kunci membuka draf di perangkat lain. */
+var SIP_HAN_API_URL="";
+var draftId="",autosaveTimer=null,sedangSimpan=false;
+function kodePerangkat(){var k="";try{k=localStorage.getItem("siphan-kode-perangkat")||""}catch(e){}
+ if(!k){k="DEV-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,14)+Math.random().toString(36).slice(2,14);try{localStorage.setItem("siphan-kode-perangkat",k)}catch(e){}}return k}
+function setStatusDraft(t){document.getElementById("draftStatus").textContent=t}
+function apiDraft(body){if(!SIP_HAN_API_URL)return Promise.reject(new Error("Simpan Draft belum terhubung. Backend Apps Script perlu dideploy dulu, lalu URL-nya dimasukkan."));
+ return fetch(SIP_HAN_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"Gagal.");return j})}
+function simpanDraft(otomatis){if(sedangSimpan)return Promise.resolve();sedangSimpan=true;setStatusDraft(otomatis?"Menyimpan draft otomatis…":"Menyimpan draft ke Google Spreadsheet…");
+ return apiDraft({action:"save_draft",deviceCode:kodePerangkat(),id:draftId,data:isi()}).then(function(j){draftId=j.id;document.getElementById("kodeDraft").value=j.id;setStatusDraft("Draft tersimpan di Google Spreadsheet. Kode draf: "+j.id+" — pakai kode ini untuk membuka di perangkat lain.");return j}).catch(function(e){setStatusDraft("Gagal simpan draft: "+e.message);throw e}).finally(function(){sedangSimpan=false})}
+function jadwalAutosave(){if(!draftId||!SIP_HAN_API_URL)return;clearTimeout(autosaveTimer);autosaveTimer=setTimeout(function(){simpanDraft(true).catch(function(){})},2500)}
+function bukaDraft(id){setStatusDraft("Membuka draft "+id+"…");return apiDraft({action:"load_draft",id:id}).then(function(j){draftId=j.id;document.getElementById("kodeDraft").value=j.id;setIsi(j.data);setStatusDraft("Draft dibuka dari Google Spreadsheet. Kode draf: "+j.id);return j}).catch(function(e){setStatusDraft("Gagal buka draft: "+e.message)})}
+function hapusDraft(id){if(!confirm("Hapus draft "+id+" dari Google Spreadsheet?"))return;apiDraft({action:"delete_draft",id:id}).then(function(){if(draftId===id)draftId="";setStatusDraft("Draft "+id+" dihapus.");muatDaftarDraft()}).catch(function(e){setStatusDraft("Gagal hapus draft: "+e.message)})}
+function muatDaftarDraft(){var w=document.getElementById("daftarDraft");w.innerHTML="Memuat…";return apiDraft({action:"list_drafts",deviceCode:kodePerangkat()}).then(function(j){
+ if(!j.drafts.length){w.innerHTML="<p>Belum ada draft tersimpan dari perangkat ini.</p>";return}
+ w.innerHTML=j.drafts.map(function(d){return '<div class="draftItem"><div class="grow"><b>'+esc(d.judul||"Tanpa hal")+'</b><br><small>'+esc(d.id)+" · "+esc(d.tanggal_diubah||"")+'</small></div><button type="button" data-buka-draft="'+esc(d.id)+'">Buka</button><button type="button" class="hapus" data-hapus-draft="'+esc(d.id)+'">Hapus</button></div>'}).join("");
+ w.querySelectorAll("[data-buka-draft]").forEach(function(b){b.onclick=function(){bukaDraft(b.getAttribute("data-buka-draft"))}});
+ w.querySelectorAll("[data-hapus-draft]").forEach(function(b){b.onclick=function(){hapusDraft(b.getAttribute("data-hapus-draft"))}});
+}).catch(function(e){w.innerHTML="";setStatusDraft("Gagal memuat daftar draft: "+e.message)})}
+document.getElementById("simpanDraft").onclick=function(){simpanDraft(false).catch(function(){})};
+document.getElementById("bukaKodeDraft").onclick=function(){var id=document.getElementById("kodeDraft").value.trim();if(id)bukaDraft(id);else setStatusDraft("Isi kode draf dulu sayang.")};
+document.getElementById("muatDaftarDraft").onclick=muatDaftarDraft;
+if(!SIP_HAN_API_URL)setStatusDraft("Simpan Draft belum terhubung: backend Apps Script perlu dideploy dulu. Draf sementara tersimpan di browser ini.");
 var awal=base();try{var s=JSON.parse(localStorage.getItem("siphan-buat-surat-v3")||"null");if(s&&s.nomor)awal=s}catch(e){}
 setIsi(awal);
 </script></body></html>
