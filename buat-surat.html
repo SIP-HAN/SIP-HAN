@@ -200,7 +200,7 @@ document.getElementById("unduh").onclick=function(){var o=isi();var t=(o.jenis==
    Isi URL deployment Apps Script (berakhir /exec) sesudah deploy.
    Tanpa login: kode perangkat acak di browser = pemilik draf;
    kode draf = kunci membuka draf di perangkat lain. */
-var SIP_HAN_API_URL="";
+var SIP_HAN_API_URL="https://script.google.com/macros/s/AKfycbxxG5MBoVun7WNkFNrQ8Y-YZnzttKr0c1kef-4L-pjSWyskf8cAMQInBfzfMHmAUVC-/exec";
 var draftId="",autosaveTimer=null,sedangSimpan=false;
 function kodePerangkat(){var k="";try{k=localStorage.getItem("siphan-kode-perangkat")||""}catch(e){}
  if(!k){k="DEV-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,14)+Math.random().toString(36).slice(2,14);try{localStorage.setItem("siphan-kode-perangkat",k)}catch(e){}}return k}
