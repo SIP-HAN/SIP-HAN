@@ -18,14 +18,14 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 .btn.gold{background:linear-gradient(90deg,#d9a441,#f3d27a);color:#4a0d16}
 .btn.ghost{background:#fff;color:#7a1626;border:2px solid #d9b8a6;min-height:48px;font-size:15px}
 .chk{display:flex;gap:10px;align-items:center;font-size:14px}.chk input{width:auto}
-.paper{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.45;padding:18mm 20mm 15mm 25mm;min-height:297mm;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.paper{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.45;padding:18mm 15mm 15mm 20mm;min-height:297mm;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .kop{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;margin-bottom:26px}
 .kop img{width:72px;height:72px;object-fit:contain;image-rendering:auto}
 .kop .t{font-weight:bold;font-size:12pt;line-height:1.35}
 .kop.nota{justify-content:center;text-align:center}.kop.nota .t{text-align:center}
 .judulnota{text-align:center;margin:6px 0 22px;line-height:1.5}
-.meta{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
-.kv{display:grid;grid-template-columns:92px 12px 1fr;row-gap:2px}
+.meta{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr);gap:18px;align-items:start}.nomorval,.tgljakarta{white-space:nowrap}
+.kv{display:grid;grid-template-columns:84px 10px minmax(0,1fr);row-gap:2px}
 .kvnota{margin-left:70px;display:grid;grid-template-columns:82px 12px 1fr;row-gap:14px;margin-bottom:22px}
 .tujuan{line-height:1.5}.tujuan .di{margin:14px 0}
 .isi{margin-top:26px;text-align:justify}
@@ -42,23 +42,16 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 .lampiran .kepala{margin-left:auto;width:52%;line-height:1.45}
 .lampiran h3{text-align:center;margin:34px 0 22px;font-size:12pt}
 .lampiran ol{margin-left:22px}.lampiran li{margin-bottom:16px;padding-left:10px}
-@media(max-width:640px){.paper{padding:12mm 8mm;font-size:11pt}.meta{grid-template-columns:1fr}.ttd{width:70%}.tembusan{margin-top:18px}.kvnota{margin-left:0}}
+@media(max-width:640px){.paper{padding:12mm 6mm;font-size:11pt}.meta{grid-template-columns:1fr}.kv{grid-template-columns:70px 8px minmax(0,1fr)}.ttd{width:70%}.tembusan{margin-top:18px}.kvnota{margin-left:0}}
 @page{size:A4;margin:0}
 @media print{body{background:#fff;padding:0}.noprint{display:none!important}.grid{display:block}.paper{box-shadow:none;min-height:auto}}
 </style></head><body><div class="wrap">
 <div class="noprint"><a class="kembali" href="index.html">← SIP-HAN</a><a class="kembali" href="https://jaket-berita.github.io/JAKET-BERITA/portal.html">← Kembali ke Portal</a>
 <h1>✉️ Buat <span style="color:#f3d27a">Surat</span></h1>
-<p class="sub">Format persis contoh Biro Infohan: Surat Dinas dan Nota Dinas. Pilih contoh tujuan, ubah isinya, pratinjau A4 langsung berubah, lalu cetak atau simpan PDF. Draf tersimpan otomatis di browser ini.</p></div>
+<p class="sub">Format persis contoh Biro Infohan: Nota Dinas dan Surat. Ketik tujuan surat manual, ubah isinya, pratinjau A4 langsung berubah, lalu cetak atau simpan PDF. Draf tersimpan otomatis di browser ini.</p></div>
 <div class="grid">
 <section class="panel noprint"><h2>Isian Surat</h2>
-<label>Jenis surat</label><select id="jenis"><option value="dinas">Surat Dinas</option><option value="nota">Nota Dinas</option></select>
-<label>Contoh tujuan</label><select id="contoh">
-<option value="dandim">Dandim 0621/Kabupaten Bogor</option>
-<option value="kapolres">Kapolres Kabupaten Bogor</option>
-<option value="kapuslola">Kapuslola Kawasan Kemhan</option>
-<option value="pejabat">Pejabat tersebut dalam lampiran (PMPP)</option>
-<option value="kabag">Para Kabag Biro Infohan (Nota Dinas)</option>
-</select>
+<label>Format surat</label><select id="jenis"><option value="nota">1. Nota Dinas</option><option value="dinas">2. Surat</option></select>
 <div class="row"><div><label>Nomor surat</label><input id="nomor"></div><div><label>Tanggal surat</label><input id="tanggal" placeholder="Desember 2026"></div></div>
 <div class="row"><div><label>Klasifikasi</label><input id="klasifikasi"></div><div><label>Lampiran</label><input id="lampiran"></div></div>
 <label>Hal</label><textarea id="hal"></textarea>
@@ -77,7 +70,7 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 <label class="chk"><input type="checkbox" id="paraf"> Tampilkan blok paraf</label>
 <button class="btn" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
 <button class="btn gold" id="unduh">Unduh Teks Surat</button>
-<button class="btn ghost" id="kosong">Kosongkan Draf (kembali ke contoh)</button>
+<button class="btn ghost" id="kosong">Kosongkan Draf (kembali ke Nota Dinas)</button>
 </section>
 <section><div class="paper" id="paper"></div></section>
 </div></div>
@@ -88,15 +81,8 @@ var DASAR=["Undang-Undang Nomor 40 Tahun 1999 tentang Pers.",
 "Perintah Lisan Wamenhan RI Bidang Logistik, Industri Pertahanan, dan Teknologi kepada Karo Infohan Setjen Kemhan tanggal 27 November 2026 tentang Penyelenggaraan Pembekalan Awak Media tentang Prosedur Kedaruratan di Daerah Rawan yang dilaksanakan di PMPP TNI, Sentul, Kabupaten Bogor, Jawa Barat."].join("\n");
 var TEMPAT="Pusat Misi Pemeliharaan Perdamaian TNI (PMPP TNI)\nJl. Garuda No. 2 No. 6, RT.03/RW.01, Tangkil,\nKec. Citeureup, Kabupaten Bogor, Jawa Barat";
 var DAFTAR=["Komandan PMPP TNI","Wakil Komandan PMPP TNI","Inspektur PMPP TNI","Direktur Pembinaan Perencanaan PMPP TNI","Direktur Pembinaan Operasi PMPP TNI","Direktur Pembinaan Logistik PMPP TNI","Direktur Kerja Sama Internasional PMPP TNI","Direktur Pembinaan Latihan","Direktur Pembinaan Personel","Komandan Satuan Latihan","Komandan Detasemen Markas","Komandan Pusat Simulasi Operasi Pemeliharaan Perdamaian"].join("\n");
-function base(){return{jenis:"dinas",contoh:"dandim",nomor:"B/    /HMS.05.03.02/ROINFOHAN",tanggal:"Desember 2026",klasifikasi:"Biasa",lampiran:"-",hal:"Undangan Pembukaan Pembekalan Awak Media.",kepada:"Dandim 0621/Kabupaten Bogor",kota:"Bogor",dari:"Karo Infohan Setjen Kemhan",dasar:DASAR,pembuka:"Sehubungan dasar tersebut di atas, dengan hormat dimohon kehadiran Dandim 0621/Kabupaten Bogor pada acara Pembukaan Pembekalan Awak Media tentang Prosedur Kedaruratan di Daerah Rawan TA. 2026, yang akan dilaksanakan pada:",hari:"Sabtu, 12 Desember 2026",pukul:"13.00 WIB s.d. selesai",tempat:TEMPAT,pakaian:"PDL Prima TNI, Topi Pet",penutup:"Demikian mohon menjadikan periksa.",jabatan:"a.n. Kepala Biro Informasi Pertahanan,\nKepala Bagian Pemberitaan\nSelaku\nKomandan Latihan,",nama:"Dikson Trisedyo, S.H., M.M.",pangkat:"Kolonel Inf NRP. 11980040690974",tembusan:"Karo Infohan Setjen Kemhan.",daftar:"",paraf:false}}
-var CONTOH={
-dandim:{},
-kapolres:{kepada:"Kapolres Kabupaten Bogor",lampiran:"",pakaian:"PDL Polri, Topi Lapangan",pembuka:"Sehubungan dasar tersebut di atas, dengan hormat dimohon kehadiran Kapolres Kabupaten Bogor pada acara Pembukaan Pembekalan Awak Media tentang Prosedur Kedaruratan di Daerah Rawan TA. 2026, yang akan dilaksanakan pada:"},
-kapuslola:{kepada:"Kapuslola Kawasan Kemhan",lampiran:"",pembuka:"Sehubungan dasar tersebut di atas, dengan hormat dimohon kehadiran Kapuslola Kawasan Kemhan pada acara Pembukaan Pembekalan Awak Media tentang Prosedur Kedaruratan di Daerah Rawan TA. 2026, yang akan dilaksanakan pada:"},
-pejabat:{kepada:"Pejabat tersebut dalam lampiran",lampiran:"Satu lembar",pakaian:"PDL TNI Prima, Topi Pet",daftar:DAFTAR,pembuka:"Sehubungan dasar tersebut di atas, dengan hormat dimohon kepada Pejabat tersebut dalam lampiran untuk menghadiri acara Pembukaan Pembekalan Awak Media tentang Prosedur Kedaruratan di Daerah Rawan TA 2026, yang akan dilaksanakan pada:"},
-kabag:{jenis:"nota",nomor:"B/ND/    /XII/2026/ROINFOHAN",hal:"Undangan Pembukaan Kegiatan Pembekalan Awak Media.",kepada:"Para Kabag Biro Infohan Setjen Kemhan",pakaian:"PDL TNI Prima, Topi Pet",pembuka:"Sehubungan dasar tersebut di atas, bersama ini disampaikan kepada Para Kabag Biro Infohan untuk menghadiri acara Pembukaan Pembekalan Kepada Awak Media tentang Prosedur Kedaruratan di Daerah Rawan TA. 2026, yang akan dilaksanakan pada:"}
-};
-var F=["jenis","contoh","nomor","tanggal","klasifikasi","lampiran","hal","kepada","kota","dari","dasar","pembuka","hari","pukul","tempat","pakaian","penutup","jabatan","nama","pangkat","tembusan","daftar"];
+function base(){return{jenis:"nota",nomor:"B/ND/    /XII/2026/ROINFOHAN",tanggal:"Desember 2026",klasifikasi:"Biasa",lampiran:"-",hal:"Undangan Pembukaan Kegiatan Pembekalan Awak Media.",kepada:"Para Kabag Biro Infohan Setjen Kemhan",kota:"Bogor",dari:"Karo Infohan Setjen Kemhan",dasar:DASAR,pembuka:"Sehubungan dasar tersebut di atas, bersama ini disampaikan kepada Para Kabag Biro Infohan untuk menghadiri acara Pembukaan Pembekalan Kepada Awak Media tentang Prosedur Kedaruratan di Daerah Rawan TA. 2026, yang akan dilaksanakan pada:",hari:"Sabtu, 12 Desember 2026",pukul:"13.00 WIB s.d. selesai",tempat:TEMPAT,pakaian:"PDL Prima TNI, Topi Pet",penutup:"Demikian mohon menjadikan periksa.",jabatan:"a.n. Kepala Biro Informasi Pertahanan,\nKepala Bagian Pemberitaan\nSelaku\nKomandan Latihan,",nama:"Dikson Trisedyo, S.H., M.M.",pangkat:"Kolonel Inf NRP. 11980040690974",tembusan:"Karo Infohan Setjen Kemhan.",daftar:"",paraf:false}}
+var F=["jenis","nomor","tanggal","klasifikasi","lampiran","hal","kepada","kota","dari","dasar","pembuka","hari","pukul","tempat","pakaian","penutup","jabatan","nama","pangkat","tembusan","daftar"];
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function br(s){return esc(s).replace(/\n/g,"<br>")}
 function val(id){return document.getElementById(id).value}
@@ -120,8 +106,8 @@ function render(){
   badan(o)+ttd(o,true)+tembusan(o);
  }else{
   h='<div class="kop"><img src="'+LOGO+'" alt="Logo Kemhan"><div class="t">SEKRETARIAT JENDERAL RI<br>BIRO INFORMASI PERTAHANAN</div></div>'+
-  '<div class="meta"><div class="kv"><span>Nomor</span><span>:</span><span>'+esc(o.nomor)+'</span><span>Klasifikasi</span><span>:</span><span>'+esc(o.klasifikasi)+'</span><span>Lampiran</span><span>:</span><span>'+esc(o.lampiran)+'</span><span>Hal</span><span>:</span><span>'+br(o.hal)+'</span></div>'+
-  '<div class="tujuan">Jakarta,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'+esc(o.tanggal)+'<br><br>Kepada<br>Yth. '+esc(o.kepada)+'<div class="di">di</div>'+esc(o.kota)+'</div></div>'+
+  '<div class="meta"><div class="kv"><span>Nomor</span><span>:</span><span class="nomorval">'+esc(o.nomor)+'</span><span>Klasifikasi</span><span>:</span><span>'+esc(o.klasifikasi)+'</span><span>Lampiran</span><span>:</span><span>'+esc(o.lampiran)+'</span><span>Hal</span><span>:</span><span>'+br(o.hal)+'</span></div>'+
+  '<div class="tujuan"><span class="tgljakarta">Jakarta,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'+esc(o.tanggal)+'</span><br><br>Kepada<br>Yth. '+esc(o.kepada)+'<div class="di">di</div>'+esc(o.kota)+'</div></div>'+
   badan(o)+ttd(o,false)+tembusan(o)+
   '<div class="kaki">Jalan Medan Merdeka Barat No. 13-14, Jakarta Pusat No. Telp. 021-3803363</div>';
  }
@@ -131,14 +117,13 @@ function render(){
   '<h3>DAFTAR PEJABAT YANG DI UNDANG</h3><ol>'+o.daftar.split("\n").filter(Boolean).map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>"+ttd(o,false)+(o.paraf?parafHtml():"")+"</div>";
  }
  document.getElementById("paper").innerHTML=h;
- try{localStorage.setItem("siphan-buat-surat-v2",JSON.stringify(o))}catch(e){}
+ try{localStorage.setItem("siphan-buat-surat-v3",JSON.stringify(o))}catch(e){}
 }
 F.concat(["paraf"]).forEach(function(k){document.getElementById(k).addEventListener("input",render);document.getElementById(k).addEventListener("change",render)});
-document.getElementById("contoh").addEventListener("change",function(){var o=base();var c=CONTOH[this.value]||{};Object.keys(c).forEach(function(k){o[k]=c[k]});o.contoh=this.value;setIsi(o)});
 document.getElementById("jenis").addEventListener("change",function(){if(this.value==="nota"&&val("nomor").indexOf("HMS")>-1)document.getElementById("nomor").value="B/ND/    /XII/2026/ROINFOHAN";if(this.value==="dinas"&&val("nomor").indexOf("B/ND")===0)document.getElementById("nomor").value="B/    /HMS.05.03.02/ROINFOHAN";render()});
-document.getElementById("kosong").onclick=function(){try{localStorage.removeItem("siphan-buat-surat-v2")}catch(e){}setIsi(base())};
+document.getElementById("kosong").onclick=function(){try{localStorage.removeItem("siphan-buat-surat-v3")}catch(e){}setIsi(base())};
 document.getElementById("unduh").onclick=function(){var o=isi();var t=(o.jenis==="nota"?"NOTA DINAS\nNOMOR : ":"Nomor : ")+o.nomor+"\nHal : "+o.hal+"\nKepada Yth. "+o.kepada+"\n\n1. Dasar:\n"+o.dasar+"\n\n2. "+o.pembuka+"\nhari/tanggal : "+o.hari+"\npukul : "+o.pukul+"\ntempat : "+o.tempat+"\npakaian : "+o.pakaian+"\n\n3. "+o.penutup+"\n\n"+o.jabatan+"\n\n\n"+o.nama+"\n"+o.pangkat+"\n\nTembusan:\n"+o.tembusan+(o.daftar.trim()?"\n\nDAFTAR PEJABAT YANG DI UNDANG\n"+o.daftar:"");
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="surat-sip-han.txt";a.click()};
-var awal=base();try{var s=JSON.parse(localStorage.getItem("siphan-buat-surat-v2")||"null");if(s&&s.nomor)awal=s}catch(e){}
+var awal=base();try{var s=JSON.parse(localStorage.getItem("siphan-buat-surat-v3")||"null");if(s&&s.nomor)awal=s}catch(e){}
 setIsi(awal);
 </script></body></html>
