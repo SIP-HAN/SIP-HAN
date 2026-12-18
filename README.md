@@ -52,8 +52,12 @@ Daftar draft tersimpan bisa dibuka lagi; di perangkat lain, buka dengan
 
 ### Blok paraf bisa digeser
 
-Centang **Tampilkan blok paraf**, lalu seret blok paraf langsung di
-pratinjau surat (klik dua kali untuk mengembalikan ke posisi awal).
+Satu blok paraf saja. Isi daftar paraf di panel (satu per baris, bisa
+ditambah/dihapus) atau klik teks paraf langsung di pratinjau untuk
+mengedit. Centang **Tampilkan blok paraf** untuk menampilkan/
+menyembunyikan, seret tanda ⠿ untuk menggeser (klik dua kali tanda itu
+untuk mengembalikan ke posisi awal). Isi dan posisi paraf ikut Simpan
+Draft.
 Geseran memakai transform sehingga halaman/cetakan tidak terganggu,
 dan posisinya tersimpan di draf browser serta ikut Simpan Draft ke
 Google Spreadsheet (`parafGeser`). Backend perlu dideploy ulang versi

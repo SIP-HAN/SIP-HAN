@@ -27,7 +27,7 @@ var MAX_JSON = 240000;
 var FIELDS = ['jenis', 'nomor', 'tanggal', 'klasifikasi', 'lampiran',
   'lampiranPilihan', 'lampiranManual', 'hal', 'kepada', 'kota', 'dari',
   'dasar', 'pembuka', 'hari', 'pukul', 'tempat', 'pakaian', 'penutup',
-  'jabatan', 'nama', 'pangkat', 'tembusan', 'daftar'];
+  'jabatan', 'nama', 'pangkat', 'tembusan', 'daftar', 'daftarParaf'];
 
 function setupSipHan() {
   var ss = spreadsheet_();
