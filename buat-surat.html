@@ -45,6 +45,13 @@ textarea{min-height:70px;line-height:1.5;resize:vertical}
 .lampiran h3{text-align:center;margin:34px 0 22px;font-size:12pt}
 .lampiran ol{margin-left:22px}.lampiran li{margin-bottom:16px;padding-left:10px}
 .lampiran .isiLampiran{text-align:justify}.lampiran .isiLampiran p{margin-bottom:14px}
+.lampiran table.tabelLamp{width:100%;border-collapse:collapse;font-size:12pt;margin-top:6px}
+.lampiran table.tabelLamp th,.lampiran table.tabelLamp td{border:1px solid #000;padding:7px 8px;vertical-align:top;text-align:left;line-height:1.4}
+.lampiran table.tabelLamp th{text-align:center;font-weight:bold;background:#f3ece2}
+.lampiran table.tabelLamp td.no{text-align:center;width:38px}
+.lampiran table.tabelLamp td.kanan{text-align:right;white-space:nowrap}
+.lampiran table.tabelLamp td.tengah{text-align:center}
+.lampCard .petunjuk{font-size:13px;color:#7a5a4a;line-height:1.5;margin-top:6px}
 .lampCard{border:1.5px solid #d9b8a6;border-radius:14px;padding:12px;margin-top:12px;background:#fffaf2}.lampCard h3{color:#6d1220;font-size:15px}
 .btn.small{min-height:44px;font-size:15px;margin-top:10px}.draftItem{display:flex;gap:8px;align-items:center;border:1.5px solid #d9b8a6;border-radius:12px;padding:10px;margin-top:8px;background:#fff}.draftItem .grow{flex:1;min-width:0}.draftItem small{color:#7a5a4a}.draftItem button{border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:bold;cursor:pointer;background:#7a1626;color:#fff}.draftItem button.hapus{background:#fff;color:#a51f34;border:1.5px solid #d9b8a6}
 #draftStatus{font-size:14px;margin-top:10px;line-height:1.5;color:#6d1220}
@@ -108,15 +115,26 @@ function romawi(n){var t=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[
 function judulLampiran(i,total){return total<=1?"Lampiran":"Lampiran "+romawi(i+1)}
 function jumlahKePilihan(n){return n<=0?"-":n===1?"Satu lembar":n===2?"Dua lembar":n===3?"Tiga lembar":"manual"}
 function pilihanKeJumlah(p){return p==="Satu lembar"?1:p==="Dua lembar"?2:p==="Tiga lembar"?3:p==="manual"?Math.max(lampiranItems.length,1):0}
-function buatItemLampiran(){return{judul:lampiranItems.length?"":"DAFTAR PEJABAT YANG DI UNDANG",isi:lampiranItems.length?"":DAFTAR}}
+
+var JENIS_LAMPIRAN={
+ daftar:{label:"1. Daftar (bernombor)",judul:"DAFTAR PEJABAT YANG DI UNDANG",petunjuk:"Satu butir per baris, tampil bernombor 1, 2, 3, dst.",contoh:null},
+ personel:{label:"2. Susunan Personel (tabel)",judul:"SUSUNAN PERSONEL",petunjuk:"Satu personel per baris, pisahkan kolom dengan tanda | : Nama | Pangkat/NRP | Jabatan | Keterangan. Baris bisa ditambah sebanyaknya.",contoh:"Dikson Trisedyo, S.H., M.M. | Kolonel Inf NRP. 11980040690974 | Kepala Bagian Pemberitaan | Komandan Latihan\nBudiman Putra, A.Md. | PPPK | Staf Biro Infohan | Petugas Monitoring"},
+ nama:{label:"3. Nama-Nama (tabel)",judul:"DAFTAR NAMA-NAMA PESERTA",petunjuk:"Satu nama per baris, pisahkan kolom dengan tanda | : Nama | Jabatan | Instansi.",contoh:"Dikson Trisedyo, S.H., M.M. | Kepala Bagian Pemberitaan | Biro Infohan Setjen Kemhan\nBudiman Putra, A.Md. | Staf | Biro Infohan Setjen Kemhan"},
+ jadwal:{label:"4. Jadwal Kegiatan (tabel)",judul:"JADWAL KEGIATAN",petunjuk:"Satu kegiatan per baris, pisahkan kolom dengan tanda | : Hari/Tanggal | Jam | Kegiatan | Tempat.",contoh:"Sabtu, 12 Desember 2026 | 13.00 WIB | Pembukaan Pembekalan Awak Media | PMPP TNI, Sentul, Kabupaten Bogor\nSabtu, 12 Desember 2026 | 15.00 WIB | Materi Prosedur Kedaruratan Media | PMPP TNI, Sentul, Kabupaten Bogor"},
+ anggaran:{label:"5. Rincian Anggaran (tabel)",judul:"RINCIAN ANGGARAN",petunjuk:"Satu rincian per baris, pisahkan kolom dengan tanda | : Uraian | Volume | Harga Satuan | Jumlah.",contoh:"Konsumsi peserta | 47 orang | Rp50.000 | Rp2.350.000\nSewa tempat | 1 paket | Rp5.000.000 | Rp5.000.000"},
+ bebas:{label:"6. Ketikan Bebas (paragraf)",judul:"KETERANGAN TAMBAHAN",petunjuk:"Ketik bebas, satu paragraf per baris. Tampil rata kanan-kiri.",contoh:"Lampiran ini berisi keterangan tambahan yang menjadi bagian tidak terpisahkan dari surat ini.\nHal-hal yang belum diatur dalam lampiran ini akan disampaikan kemudian."}
+};
+function jenisLamp(it){return JENIS_LAMPIRAN[it&&it.jenis]?it.jenis:"daftar"}
+function buatItemLampiran(){return{jenis:"daftar",judul:lampiranItems.length?"DAFTAR":"DAFTAR PEJABAT YANG DI UNDANG",isi:lampiranItems.length?"":DAFTAR}}
 function samakanJumlahLampiran(n){while(lampiranItems.length<n)lampiranItems.push(buatItemLampiran());lampiranItems=lampiranItems.slice(0,n);renderEditorLampiran()}
-function renderEditorLampiran(){var w=document.getElementById("lampiranEditor");w.innerHTML=lampiranItems.map(function(it,i){return '<div class="lampCard"><h3>'+judulLampiran(i,lampiranItems.length)+'</h3><label>Judul lampiran</label><input data-lamp-judul="'+i+'" value="'+esc(it.judul).replace(/"/g,"&quot;")+'"><label>Isi lampiran (satu butir/baris per baris)</label><textarea data-lamp-isi="'+i+'" style="min-height:120px">'+esc(it.isi)+'</textarea><button class="btn ghost small" type="button" data-lamp-hapus="'+i+'">Hapus Lampiran Ini</button></div>'}).join("");
+function renderEditorLampiran(){var w=document.getElementById("lampiranEditor");w.innerHTML=lampiranItems.map(function(it,i){var j=jenisLamp(it);var opsi=Object.keys(JENIS_LAMPIRAN).map(function(k){return '<option value="'+k+'"'+(k===j?" selected":"")+'>'+JENIS_LAMPIRAN[k].label+'</option>'}).join("");return '<div class="lampCard"><h3>'+judulLampiran(i,lampiranItems.length)+'</h3><label>Jenis lampiran</label><select data-lamp-jenis="'+i+'">'+opsi+'</select><label>Judul lampiran (bebas diubah)</label><input data-lamp-judul="'+i+'" value="'+esc(it.judul).replace(/"/g,"&quot;")+'"><div class="petunjuk">'+JENIS_LAMPIRAN[j].petunjuk+'</div><label>Isi lampiran</label><textarea data-lamp-isi="'+i+'" style="min-height:120px">'+esc(it.isi)+'</textarea><button class="btn ghost small" type="button" data-lamp-hapus="'+i+'">Hapus Lampiran Ini</button></div>'}).join("");
+w.querySelectorAll("[data-lamp-jenis]").forEach(function(el){el.addEventListener("change",function(){var i=+el.getAttribute("data-lamp-jenis"),it=lampiranItems[i],lama=jenisLamp(it);it.jenis=el.value;var defLama=JENIS_LAMPIRAN[lama].judul;if(!it.judul||it.judul===defLama||it.judul==="DAFTAR")it.judul=JENIS_LAMPIRAN[el.value].judul;var contohLama=lama==="daftar"?DAFTAR:JENIS_LAMPIRAN[lama].contoh;if((!it.isi||!it.isi.trim()||it.isi===contohLama)&&JENIS_LAMPIRAN[el.value].contoh)it.isi=JENIS_LAMPIRAN[el.value].contoh;renderEditorLampiran();render()})});
 w.querySelectorAll("[data-lamp-judul]").forEach(function(el){el.addEventListener("input",function(){lampiranItems[+el.getAttribute("data-lamp-judul")].judul=el.value;render()})});
 w.querySelectorAll("[data-lamp-isi]").forEach(function(el){el.addEventListener("input",function(){lampiranItems[+el.getAttribute("data-lamp-isi")].isi=el.value;render()})});
 w.querySelectorAll("[data-lamp-hapus]").forEach(function(el){el.addEventListener("click",function(){lampiranItems.splice(+el.getAttribute("data-lamp-hapus"),1);var p=jumlahKePilihan(lampiranItems.length);document.getElementById("lampiranPilihan").value=p;if(p==="manual")document.getElementById("lampiranManual").value=lampiranItems.length+" lembar";renderEditorLampiran();render()})})}
 function setIsi(o){o=JSON.parse(JSON.stringify(o||{}));if(o.lampiranPilihan===undefined&&o.lampiran!==undefined){var p=["-","Satu lembar","Dua lembar","Tiga lembar"];if(p.indexOf(o.lampiran)>-1)o.lampiranPilihan=o.lampiran;else{o.lampiranPilihan="manual";o.lampiranManual=o.lampiran}}
-if(Array.isArray(o.lampiranItems)&&o.lampiranItems.length)lampiranItems=o.lampiranItems.map(function(it){return{judul:String(it.judul||""),isi:String(it.isi||"")}});
-else if(o.daftar&&String(o.daftar).trim())lampiranItems=[{judul:"DAFTAR PEJABAT YANG DI UNDANG",isi:String(o.daftar)}];
+if(Array.isArray(o.lampiranItems)&&o.lampiranItems.length)lampiranItems=o.lampiranItems.map(function(it){return{jenis:JENIS_LAMPIRAN[it.jenis]?it.jenis:"daftar",judul:String(it.judul||""),isi:String(it.isi||"")}});
+else if(o.daftar&&String(o.daftar).trim())lampiranItems=[{jenis:"daftar",judul:"DAFTAR PEJABAT YANG DI UNDANG",isi:String(o.daftar)}];
 else lampiranItems=[];
 var n=pilihanKeJumlah(o.lampiranPilihan||"-");if(lampiranItems.length&&n===0){o.lampiranPilihan=jumlahKePilihan(lampiranItems.length)}else if(n>lampiranItems.length){while(lampiranItems.length<n)lampiranItems.push(buatItemLampiran())}
 F.forEach(function(k){if(o[k]!==undefined)document.getElementById(k).value=o[k]});document.getElementById("paraf").checked=!!o.paraf;document.getElementById("tampilLampiran").checked=o.tampilLampiran!==false;renderEditorLampiran();render()}
@@ -129,6 +147,17 @@ function badan(o){
  '<div class="acara"><span>hari/tanggal</span><span>:</span><span>'+esc(o.hari)+'</span><span>pukul</span><span>:</span><span>'+esc(o.pukul)+'</span><span>tempat</span><span>:</span><span>'+br(o.tempat)+'</span><span>pakaian</span><span>:</span><span>'+esc(o.pakaian)+'</span></div>'+
  '<p>3.&nbsp;&nbsp;&nbsp;'+esc(o.penutup)+'</p></div>'}
 function daftarTembusan(o){var t=o.tembusan.split("\n").map(function(x){return x.trim().replace(/^[-\u2013]\s*/,"").replace(/^\d+[.)]\s*/,"")}).filter(Boolean);function bp(x){var n=x.toUpperCase().replace(/\.$/,"").trim();return n==="BP"||/^BP[\s.]/.test(n)||/\(BP\)$/.test(n)}return t.filter(function(x){return !bp(x)}).concat(t.filter(bp))}function tembusan(o){var t=daftarTembusan(o);if(!t.length)return"";return '<div class="tembusan">Tembusan:<div style="height:14px"></div><table>'+t.map(function(x,i){return "<tr><td class=\"no\">"+(i+1)+".</td><td>"+esc(x)+(i===t.length-1&&!/\.$/.test(x)?".":"")+"</td></tr>"}).join("")+"</table></div>"}
+
+function tabelLampiran(kepala,baris,kelasKolom){var h='<table class="tabelLamp"><thead><tr><th>No</th>'+kepala.map(function(k){return "<th>"+k+"</th>"}).join("")+"</tr></thead><tbody>";
+ baris.forEach(function(b,i){var sel=b.split("|").map(function(x){return x.trim()});h+='<tr><td class="no">'+(i+1)+'.</td>';for(var c=0;c<kepala.length;c++){h+='<td class="'+(kelasKolom[c]||"")+'">'+esc(sel[c]||"")+"</td>"}h+="</tr>"});
+ return h+"</tbody></table>"}
+function isiLampiranHtml(it,baris){var j=jenisLamp(it);
+ if(j==="personel")return tabelLampiran(["Nama","Pangkat/NRP","Jabatan","Keterangan"],baris,["","","",""]);
+ if(j==="nama")return tabelLampiran(["Nama","Jabatan","Instansi"],baris,["","",""]);
+ if(j==="jadwal")return tabelLampiran(["Hari/Tanggal","Jam","Kegiatan","Tempat"],baris,["","tengah","",""]);
+ if(j==="anggaran")return tabelLampiran(["Uraian","Volume","Harga Satuan","Jumlah"],baris,["","tengah","kanan","kanan"]);
+ if(j==="bebas")return '<div class="isiLampiran">'+baris.map(function(x){return "<p>"+esc(x)+"</p>"}).join("")+"</div>";
+ return "<ol>"+baris.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>"}
 function render(){
  var o=isi(),h="";
  if(o.jenis==="nota"){
@@ -147,7 +176,7 @@ function render(){
  if(adaLampiran(o)&&o.tampilLampiran&&lampiranItems.length){
   lampiranItems.forEach(function(it,i){
    var baris=String(it.isi||"").split("\n").filter(function(x){return x.trim()});
-   var isiHtml=/DAFTAR/i.test(it.judul||"")?("<ol>"+baris.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>"):('<div class="isiLampiran">'+baris.map(function(x){return "<p>"+esc(x)+"</p>"}).join("")+"</div>");
+   var isiHtml=isiLampiranHtml(it,baris);
    h+='<div class="lampiran"><div class="kepala">'+judulLampiran(i,lampiranItems.length)+' Surat Karo Infohan Setjen Kemhan<br>Nomor&nbsp;&nbsp;&nbsp;: '+esc(o.nomor)+'<br>Tanggal :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'+esc(o.tanggal)+'</div>'+
    "<h3>"+esc((it.judul||"").toUpperCase())+"</h3>"+isiHtml+ttd(o,false)+(o.paraf?parafHtml():"")+"</div>";
   });

@@ -99,7 +99,8 @@ function sanitize_(raw) {
   var items = Array.isArray(raw.lampiranItems) ? raw.lampiranItems : [];
   data.lampiranItems = items.slice(0, 20).map(function(it) {
     it = (it && typeof it === 'object') ? it : {};
-    return {judul: clean_(it.judul, 500), isi: clean_(it.isi, 60000)};
+    var jenis = ['daftar','personel','nama','jadwal','anggaran','bebas'].indexOf(it.jenis) > -1 ? it.jenis : 'daftar';
+    return {jenis: jenis, judul: clean_(it.judul, 500), isi: clean_(it.isi, 60000)};
   });
   return data;
 }

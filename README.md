@@ -4,6 +4,12 @@ Menu: SIAP-GAS-HAN dan **Buat Surat** (Nota Dinas / Surat, pratinjau A4,
 cetak/simpan PDF). Lampiran bisa dipilih; tiap lampiran halaman baru,
 satu lampiran berjudul "Lampiran", banyak lampiran "Lampiran I, II, III, IV"
 dan seterusnya, tiap lampiran judul + isi sendiri, bisa tambah/hapus.
+Jenis tiap lampiran bisa dipilih: Daftar bernombor, Susunan Personel
+(tabel No/Nama/Pangkat-NRP/Jabatan/Keterangan), Nama-Nama
+(No/Nama/Jabatan/Instansi), Jadwal Kegiatan
+(No/Hari-Tanggal/Jam/Kegiatan/Tempat), Rincian Anggaran
+(No/Uraian/Volume/Harga Satuan/Jumlah), dan Ketikan Bebas paragraf.
+Kolom tabel diketik per baris dipisah tanda `|`.
 
 ## Simpan Draft ke Google Spreadsheet
 
